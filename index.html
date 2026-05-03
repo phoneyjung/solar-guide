@@ -2,7 +2,8 @@
 <html lang="th">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#FAF7F2">
 <title>โซล่าเซลล์ · เปรียบเทียบกับระบบน้ำ</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -30,74 +31,83 @@
   --shadow-sm: 0 1px 2px rgba(26, 22, 20, 0.04);
   --shadow: 0 4px 12px rgba(26, 22, 20, 0.06);
   --shadow-lg: 0 12px 40px rgba(26, 22, 20, 0.08);
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
 }
 
-* { box-sizing: border-box; margin: 0; padding: 0; }
+* { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
 
-html { scroll-behavior: smooth; }
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
 
 body {
   background: var(--bg);
   color: var(--ink);
   font-family: 'IBM Plex Sans Thai', sans-serif;
   font-weight: 400;
+  font-size: 16px;
   line-height: 1.7;
   -webkit-font-smoothing: antialiased;
   background-image:
-    radial-gradient(ellipse at 10% 0%, rgba(232, 132, 61, 0.06) 0%, transparent 50%),
-    radial-gradient(ellipse at 90% 30%, rgba(45, 90, 140, 0.04) 0%, transparent 50%);
+    radial-gradient(ellipse at 0% 0%, rgba(232, 132, 61, 0.06) 0%, transparent 40%),
+    radial-gradient(ellipse at 100% 30%, rgba(45, 90, 140, 0.04) 0%, transparent 40%);
   background-attachment: fixed;
+  padding-bottom: calc(72px + var(--safe-bottom));
+  overflow-x: hidden;
 }
 
 .serif { font-family: 'IBM Plex Serif', 'IBM Plex Sans Thai', serif; }
 .mono { font-family: 'JetBrains Mono', monospace; }
 
-.container { max-width: 1140px; margin: 0 auto; padding: 0 24px; }
-.narrow { max-width: 780px; margin: 0 auto; padding: 0 24px; }
+/* === LAYOUT === */
+.container { width: 100%; padding: 0 20px; max-width: 760px; margin: 0 auto; }
 
 /* === HERO === */
 .hero {
-  min-height: 92vh;
+  min-height: 100vh;
+  min-height: 100dvh;
   display: flex;
   align-items: center;
   position: relative;
   overflow: hidden;
-  padding: 80px 24px 60px;
+  padding: 60px 20px 40px;
 }
 
-.hero-content { position: relative; z-index: 2; max-width: 1140px; margin: 0 auto; width: 100%; }
+.hero-content {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  max-width: 760px;
+  margin: 0 auto;
+}
 
 .hero-eyebrow {
   font-family: 'JetBrains Mono', monospace;
-  font-size: 12px;
-  letter-spacing: 0.2em;
+  font-size: 11px;
+  letter-spacing: 0.18em;
   text-transform: uppercase;
   color: var(--sun-deep);
-  margin-bottom: 24px;
+  margin-bottom: 20px;
   display: flex;
   align-items: center;
   gap: 12px;
 }
 .hero-eyebrow::before {
   content: '';
-  width: 32px;
+  width: 24px;
   height: 1px;
   background: var(--sun-deep);
 }
 
 .hero-title {
   font-family: 'IBM Plex Serif', 'IBM Plex Sans Thai', serif;
-  font-size: clamp(40px, 7vw, 88px);
+  font-size: clamp(34px, 9vw, 56px);
   font-weight: 400;
-  line-height: 1.05;
+  line-height: 1.1;
   letter-spacing: -0.02em;
-  margin-bottom: 32px;
-  max-width: 900px;
+  margin-bottom: 24px;
 }
 .hero-title em {
   font-style: italic;
   color: var(--sun-deep);
-  position: relative;
 }
 .hero-title .accent-water {
   font-style: italic;
@@ -105,96 +115,94 @@ body {
 }
 
 .hero-lead {
-  font-size: 19px;
+  font-size: 16px;
   line-height: 1.7;
   color: var(--ink-soft);
-  max-width: 580px;
-  margin-bottom: 48px;
+  margin-bottom: 32px;
 }
 
 .hero-stats {
-  display: flex;
-  gap: 48px;
-  flex-wrap: wrap;
-  padding-top: 32px;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+  padding-top: 24px;
   border-top: 1px solid var(--border);
 }
 .hero-stat-num {
   font-family: 'IBM Plex Serif', serif;
-  font-size: 36px;
+  font-size: 32px;
   font-weight: 400;
   line-height: 1;
 }
 .hero-stat-lbl {
-  font-size: 12px;
+  font-size: 11px;
   color: var(--ink-faint);
-  margin-top: 8px;
+  margin-top: 6px;
   font-family: 'JetBrains Mono', monospace;
   text-transform: uppercase;
-  letter-spacing: 0.1em;
+  letter-spacing: 0.08em;
+  line-height: 1.3;
 }
 
 .hero-illustration {
   position: absolute;
-  top: 50%;
-  right: -100px;
-  transform: translateY(-50%);
-  width: 720px;
-  height: 720px;
+  top: -10%;
+  right: -30%;
+  width: 380px;
+  height: 380px;
   z-index: 1;
-  opacity: 0.85;
+  opacity: 0.5;
   pointer-events: none;
 }
 
+.hero-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--ink);
+  color: var(--bg);
+  padding: 14px 24px;
+  border-radius: 999px;
+  font-size: 15px;
+  font-weight: 500;
+  text-decoration: none;
+  margin-top: 32px;
+  font-family: inherit;
+  border: none;
+  cursor: pointer;
+}
+.hero-cta-arrow { transition: transform 0.3s; }
+.hero-cta:active .hero-cta-arrow { transform: translateY(2px); }
+
 @keyframes float-sun {
   0%, 100% { transform: translateY(0) scale(1); }
-  50% { transform: translateY(-20px) scale(1.05); }
+  50% { transform: translateY(-12px) scale(1.04); }
 }
 @keyframes spin-slow { to { transform: rotate(360deg); } }
-@keyframes drop-fall {
-  0% { transform: translateY(-20px); opacity: 0; }
-  20% { opacity: 1; }
-  80% { opacity: 1; }
-  100% { transform: translateY(120px); opacity: 0; }
-}
-@keyframes ripple {
-  from { transform: scale(0.8); opacity: 0.6; }
-  to { transform: scale(2); opacity: 0; }
-}
-@keyframes ray-pulse {
-  0%, 100% { opacity: 0.3; transform-origin: center; }
-  50% { opacity: 0.7; }
+@keyframes pulse-ring {
+  0%, 100% { opacity: 0.5; transform: scale(1); }
+  50% { opacity: 0.8; transform: scale(1.06); }
 }
 
-.hero-sun {
-  animation: float-sun 8s ease-in-out infinite;
-  transform-origin: center;
-}
-.hero-rays {
-  animation: spin-slow 60s linear infinite;
-  transform-origin: 360px 320px;
-}
-
-@media (max-width: 980px) {
-  .hero-illustration { opacity: 0.25; right: -200px; width: 600px; }
-}
+.hero-sun { animation: float-sun 6s ease-in-out infinite; transform-origin: center; }
+.hero-rays { animation: spin-slow 60s linear infinite; transform-origin: 190px 190px; }
 
 /* === SECTIONS === */
 section {
-  padding: 100px 0;
+  padding: 64px 0 48px;
   position: relative;
 }
 
 .section-eyebrow {
   font-family: 'JetBrains Mono', monospace;
   font-size: 11px;
-  letter-spacing: 0.25em;
+  letter-spacing: 0.2em;
   text-transform: uppercase;
   color: var(--ink-faint);
-  margin-bottom: 16px;
+  margin-bottom: 14px;
   display: flex;
   align-items: center;
-  gap: 12px;
+  gap: 10px;
 }
 .section-eyebrow::before {
   content: counter(section-counter, decimal-leading-zero);
@@ -207,120 +215,120 @@ body { counter-reset: section-counter; }
 
 .section-title {
   font-family: 'IBM Plex Serif', 'IBM Plex Sans Thai', serif;
-  font-size: clamp(32px, 4.5vw, 52px);
+  font-size: clamp(26px, 6.5vw, 36px);
   font-weight: 400;
-  line-height: 1.15;
+  line-height: 1.2;
   letter-spacing: -0.015em;
-  margin-bottom: 24px;
-  max-width: 820px;
+  margin-bottom: 16px;
 }
 .section-title em { font-style: italic; color: var(--sun-deep); }
 .section-title .water-em { font-style: italic; color: var(--water-deep); }
 
 .section-lead {
-  font-size: 18px;
-  line-height: 1.75;
+  font-size: 15px;
+  line-height: 1.7;
   color: var(--ink-soft);
-  max-width: 680px;
-  margin-bottom: 56px;
+  margin-bottom: 32px;
 }
 
-/* === ANALOGY GRID === */
-.analogy-grid {
+/* === ANALOGY === */
+.analogy-card {
+  background: var(--bg-card);
+  border-radius: 16px;
+  padding: 16px;
+  margin-bottom: 12px;
+  border: 1px solid var(--border);
   display: grid;
-  grid-template-columns: 1fr;
-  gap: 0;
-  border-top: 1px solid var(--border);
+  grid-template-columns: 44px 1fr;
+  gap: 14px;
+  align-items: center;
 }
 
-.analogy-row {
-  display: grid;
-  grid-template-columns: 1fr 60px 1fr;
-  gap: 24px;
-  padding: 24px 0;
-  border-bottom: 1px solid var(--border);
-  align-items: center;
-  transition: background 0.3s;
-}
-.analogy-row:hover { background: rgba(232, 132, 61, 0.03); }
-
-.analogy-side {
-  display: flex;
-  align-items: center;
-  gap: 16px;
-}
-.analogy-icon {
-  width: 48px;
-  height: 48px;
+.analogy-icon-big {
+  width: 44px;
+  height: 44px;
   border-radius: 12px;
   display: flex;
   align-items: center;
   justify-content: center;
   flex-shrink: 0;
 }
-.analogy-side.electric .analogy-icon {
+.analogy-icon-big.electric {
   background: var(--sun-soft);
   color: var(--sun-deep);
 }
-.analogy-side.water .analogy-icon {
+.analogy-icon-big.water {
   background: var(--water-soft);
   color: var(--water-deep);
 }
-.analogy-name { font-size: 17px; font-weight: 500; line-height: 1.3; }
-.analogy-desc { font-size: 13px; color: var(--ink-faint); margin-top: 2px; }
 
-.analogy-equiv {
-  font-family: 'IBM Plex Serif', serif;
-  font-size: 28px;
+.analogy-pair-text { min-width: 0; }
+.analogy-pair-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  font-size: 15px;
+  line-height: 1.4;
+}
+.analogy-pair-name {
+  font-weight: 500;
+}
+.analogy-equal {
   color: var(--ink-faint);
-  text-align: center;
   font-style: italic;
+  font-family: 'IBM Plex Serif', serif;
+  font-size: 18px;
+}
+.analogy-pair-water {
+  color: var(--water-deep);
+  font-weight: 500;
+}
+.analogy-pair-desc {
+  font-size: 12px;
+  color: var(--ink-faint);
+  margin-top: 2px;
 }
 
-@media (max-width: 720px) {
-  .analogy-row { grid-template-columns: 1fr; gap: 12px; padding: 20px 0; }
-  .analogy-equiv { display: none; }
-  .analogy-side.water { padding-left: 64px; position: relative; }
-  .analogy-side.water::before {
-    content: '↓';
-    position: absolute;
-    left: 16px;
-    top: 50%;
-    transform: translateY(-50%);
-    color: var(--ink-faint);
-    font-size: 24px;
-  }
-}
-
-/* === SIMULATOR === */
+/* === SIM FRAME === */
 .sim-frame {
   background: var(--bg-card);
-  border-radius: 24px;
-  padding: 32px;
+  border-radius: 20px;
+  padding: 16px;
   border: 1px solid var(--border);
-  box-shadow: var(--shadow);
+  box-shadow: var(--shadow-sm);
 }
 
-.tabs {
+/* Horizontal scroll tabs for mobile */
+.tabs-scroll {
   display: flex;
-  flex-wrap: wrap;
   gap: 8px;
-  margin-bottom: 24px;
-  padding-bottom: 24px;
+  overflow-x: auto;
+  padding-bottom: 12px;
+  margin-bottom: 16px;
   border-bottom: 1px solid var(--border);
+  scroll-snap-type: x mandatory;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
 }
+.tabs-scroll::-webkit-scrollbar { display: none; }
+
 .tab {
-  background: transparent;
-  border: 1px solid var(--border-strong);
+  flex-shrink: 0;
+  background: var(--bg);
+  border: 1px solid var(--border);
   border-radius: 999px;
-  padding: 8px 18px;
+  padding: 10px 16px;
   font-family: inherit;
   font-size: 13px;
   cursor: pointer;
   color: var(--ink-soft);
   transition: all 0.2s;
+  white-space: nowrap;
+  scroll-snap-align: start;
+  min-height: 38px;
 }
-.tab:hover { border-color: var(--ink); color: var(--ink); }
+.tab:active { transform: scale(0.97); }
 .tab.active {
   background: var(--ink);
   color: var(--bg);
@@ -329,20 +337,12 @@ body { counter-reset: section-counter; }
 
 .sim-stage {
   background: linear-gradient(180deg, #FFFBF5 0%, #FFF7EC 100%);
-  border-radius: 16px;
-  padding: 32px;
-  margin-bottom: 24px;
+  border-radius: 14px;
+  padding: 16px;
+  margin-bottom: 16px;
   border: 1px solid var(--border);
   position: relative;
   overflow: hidden;
-}
-
-.sim-stage::before {
-  content: '';
-  position: absolute;
-  inset: 0;
-  background-image: radial-gradient(circle at 20% 20%, rgba(232, 132, 61, 0.04) 0%, transparent 50%);
-  pointer-events: none;
 }
 
 .sim-svg { width: 100%; height: auto; display: block; position: relative; z-index: 1; }
@@ -353,132 +353,153 @@ body { counter-reset: section-counter; }
 .flow-pipe.off { opacity: 0.15; }
 
 .sim-desc {
-  background: var(--bg-card);
+  background: var(--bg);
   border-left: 3px solid var(--sun);
-  padding: 16px 20px;
+  padding: 14px 16px;
   border-radius: 0 12px 12px 0;
-  margin-bottom: 16px;
+  margin-bottom: 12px;
 }
-.sim-desc-title { font-weight: 500; margin-bottom: 4px; font-size: 16px; }
+.sim-desc-title { font-weight: 500; margin-bottom: 4px; font-size: 15px; }
 .sim-desc-body { font-size: 14px; color: var(--ink-soft); line-height: 1.7; }
 
 .legend {
   display: flex;
-  flex-wrap: wrap;
-  gap: 16px 24px;
+  flex-direction: column;
+  gap: 8px;
   font-size: 12px;
   color: var(--ink-soft);
-  padding-top: 16px;
+  padding-top: 14px;
   border-top: 1px solid var(--border);
+}
+.legend-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
 }
 .legend-dot {
   display: inline-block;
-  width: 24px;
+  width: 28px;
   height: 4px;
   border-radius: 2px;
-  vertical-align: middle;
-  margin-right: 8px;
+  flex-shrink: 0;
 }
 
 /* === SIZE SELECTOR === */
 .size-row {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
-  gap: 12px;
-  margin-bottom: 32px;
+  gap: 8px;
+  margin-bottom: 24px;
 }
 .size-btn {
   background: var(--bg-card);
   border: 1px solid var(--border-strong);
-  border-radius: 16px;
-  padding: 20px 12px;
+  border-radius: 14px;
+  padding: 14px 4px;
   cursor: pointer;
   text-align: center;
   transition: all 0.2s;
   font-family: inherit;
+  min-height: 80px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
 }
-.size-btn:hover { border-color: var(--ink); transform: translateY(-2px); }
+.size-btn:active { transform: scale(0.96); }
 .size-btn.active {
   background: var(--ink);
   color: var(--bg);
   border-color: var(--ink);
-  transform: translateY(-2px);
-  box-shadow: var(--shadow-lg);
+  box-shadow: var(--shadow);
 }
 .size-btn-num {
   font-family: 'IBM Plex Serif', serif;
-  font-size: 36px;
+  font-size: 28px;
   font-weight: 400;
   line-height: 1;
 }
-.size-btn-unit { font-size: 12px; opacity: 0.7; margin-top: 4px; font-family: 'JetBrains Mono', monospace; }
+.size-btn-unit { font-size: 11px; opacity: 0.7; margin-top: 4px; font-family: 'JetBrains Mono', monospace; }
 
 .size-hero {
   background: var(--bg-card);
-  border-radius: 24px;
-  padding: 40px;
+  border-radius: 20px;
+  padding: 20px;
   border: 1px solid var(--border);
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 40px;
-  margin-bottom: 32px;
-  align-items: center;
-}
-@media (max-width: 720px) {
-  .size-hero { grid-template-columns: 1fr; padding: 24px; }
+  margin-bottom: 20px;
 }
 
-.size-target {
+.size-scene-mobile {
+  width: 100%;
+  max-width: 280px;
+  margin: 0 auto 20px;
+  display: block;
+}
+
+.size-eyebrow {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--ink-faint);
+  margin-bottom: 8px;
+}
+
+.size-target-h {
   font-family: 'IBM Plex Serif', serif;
-  font-size: 28px;
+  font-size: 22px;
   font-weight: 400;
   line-height: 1.25;
-  margin-bottom: 12px;
+  margin-bottom: 10px;
 }
-.size-target em { font-style: italic; color: var(--sun-deep); }
+.size-target-h em { font-style: italic; color: var(--sun-deep); }
+
+.size-desc {
+  color: var(--ink-soft);
+  font-size: 14px;
+  line-height: 1.7;
+  margin-bottom: 18px;
+}
 
 .size-stats {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
-  gap: 12px;
-  margin-top: 24px;
+  gap: 8px;
 }
 .size-stat {
   background: var(--bg);
-  border-radius: 12px;
-  padding: 14px 16px;
+  border-radius: 10px;
+  padding: 12px 14px;
   border: 1px solid var(--border);
 }
 .size-stat-lbl {
-  font-size: 11px;
+  font-size: 10px;
   color: var(--ink-faint);
   font-family: 'JetBrains Mono', monospace;
   text-transform: uppercase;
   letter-spacing: 0.05em;
   margin-bottom: 4px;
 }
-.size-stat-val { font-size: 20px; font-weight: 500; }
+.size-stat-val { font-size: 17px; font-weight: 500; }
 
 .target-pills {
   display: flex;
   flex-wrap: wrap;
   gap: 6px;
-  margin-top: 16px;
 }
 .target-pill {
   background: var(--sun-soft);
   color: var(--sun-deep);
   font-size: 12px;
-  padding: 5px 12px;
+  padding: 6px 12px;
   border-radius: 999px;
   font-weight: 500;
 }
 
 .app-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
-  gap: 10px;
-  margin-bottom: 12px;
+  grid-template-columns: 1fr;
+  gap: 8px;
 }
 .app-card {
   background: var(--bg-card);
@@ -488,13 +509,13 @@ body { counter-reset: section-counter; }
   display: flex;
   align-items: center;
   gap: 12px;
-  font-size: 13px;
+  font-size: 14px;
 }
 .app-card.bad { background: var(--warn-soft); border-color: transparent; }
 .app-card-icon {
   width: 36px;
   height: 36px;
-  border-radius: 8px;
+  border-radius: 10px;
   background: var(--leaf-soft);
   color: var(--leaf);
   display: flex;
@@ -502,14 +523,14 @@ body { counter-reset: section-counter; }
   justify-content: center;
   flex-shrink: 0;
 }
-.app-card.bad .app-card-icon { background: rgba(255, 255, 255, 0.5); color: var(--warn); }
+.app-card.bad .app-card-icon { background: rgba(255, 255, 255, 0.6); color: var(--warn); }
 .app-card-name { font-weight: 500; line-height: 1.3; color: var(--ink); }
 .app-card.bad .app-card-name { color: var(--warn); }
-.app-card-watt { font-size: 11px; color: var(--ink-faint); }
+.app-card-watt { font-size: 12px; color: var(--ink-faint); }
 
 .subsection-h {
   font-family: 'IBM Plex Serif', serif;
-  font-size: 18px;
+  font-size: 17px;
   font-weight: 500;
   margin: 24px 0 12px;
   display: flex;
@@ -518,51 +539,55 @@ body { counter-reset: section-counter; }
 }
 .subsection-h::before {
   content: '';
-  width: 16px;
+  width: 14px;
   height: 1px;
   background: var(--ink);
 }
 
-/* === CASE LOAD BARS === */
-.load-bars { background: var(--bg); padding: 16px; border-radius: 12px; }
+.subsection-h.warn { color: var(--warn); }
+.subsection-h.warn::before { background: var(--warn); }
+
+/* === LOAD BARS === */
+.load-bars { background: var(--bg); padding: 14px; border-radius: 12px; }
 .load-bar-row {
   display: grid;
-  grid-template-columns: 110px 1fr 70px;
-  gap: 12px;
+  grid-template-columns: 90px 1fr 60px;
+  gap: 10px;
   align-items: center;
   margin-bottom: 8px;
   font-size: 12px;
 }
 .load-bar-row:last-child { margin-bottom: 0; }
 .load-bar-track {
-  height: 16px;
+  height: 14px;
   background: var(--bg-card);
-  border-radius: 8px;
+  border-radius: 7px;
   overflow: hidden;
   border: 1px solid var(--border);
 }
-.load-bar-fill { height: 100%; transition: width 0.6s ease; border-radius: 8px; }
-.load-bar-val { text-align: right; font-family: 'JetBrains Mono', monospace; font-weight: 500; font-size: 12px; }
+.load-bar-fill { height: 100%; transition: width 0.6s ease; border-radius: 7px; }
+.load-bar-val { text-align: right; font-family: 'JetBrains Mono', monospace; font-weight: 500; font-size: 11px; }
 
-/* === SURGE CHART === */
+/* === SURGE === */
 .surge-controls {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  grid-template-columns: repeat(2, 1fr);
   gap: 8px;
-  margin-bottom: 24px;
+  margin-bottom: 20px;
 }
 .surge-btn {
   background: var(--bg-card);
   border: 1px solid var(--border-strong);
   border-radius: 12px;
-  padding: 12px;
+  padding: 14px 10px;
   cursor: pointer;
   font-family: inherit;
   font-size: 13px;
   text-align: center;
   transition: all 0.2s;
+  min-height: 48px;
 }
-.surge-btn:hover { border-color: var(--ink); }
+.surge-btn:active { transform: scale(0.97); }
 .surge-btn.active {
   background: var(--ink);
   color: var(--bg);
@@ -572,173 +597,209 @@ body { counter-reset: section-counter; }
 .surge-stat-row {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  gap: 12px;
-  margin-bottom: 24px;
+  gap: 8px;
+  margin-bottom: 20px;
 }
 .surge-stat {
   background: var(--bg-card);
-  border-radius: 16px;
-  padding: 18px 20px;
+  border-radius: 14px;
+  padding: 14px 10px;
   border: 1px solid var(--border);
+  text-align: center;
 }
 .surge-stat-lbl {
-  font-size: 11px;
+  font-size: 10px;
   font-family: 'JetBrains Mono', monospace;
   text-transform: uppercase;
-  letter-spacing: 0.08em;
+  letter-spacing: 0.05em;
   color: var(--ink-faint);
   margin-bottom: 6px;
+  line-height: 1.3;
 }
 .surge-stat-val {
   font-family: 'IBM Plex Serif', serif;
-  font-size: 28px;
+  font-size: 22px;
   font-weight: 400;
 }
 
 /* === TIMELINE === */
-.timeline-frame { background: var(--bg-card); border-radius: 24px; padding: 32px; border: 1px solid var(--border); }
+.timeline-frame { background: var(--bg-card); border-radius: 20px; padding: 20px; border: 1px solid var(--border); }
 
-.time-control { display: flex; align-items: center; gap: 16px; margin-bottom: 24px; }
+.time-control { display: flex; align-items: center; gap: 12px; margin-bottom: 20px; }
 .time-control input[type="range"] {
   flex: 1;
   -webkit-appearance: none;
   appearance: none;
-  height: 4px;
+  height: 6px;
   background: var(--border-strong);
-  border-radius: 2px;
+  border-radius: 3px;
   outline: none;
 }
 .time-control input[type="range"]::-webkit-slider-thumb {
   -webkit-appearance: none;
-  width: 22px;
-  height: 22px;
+  width: 28px;
+  height: 28px;
   background: var(--ink);
   border-radius: 50%;
   cursor: pointer;
-  border: 3px solid var(--bg);
+  border: 4px solid var(--bg);
   box-shadow: var(--shadow);
 }
 .time-control input[type="range"]::-moz-range-thumb {
-  width: 22px;
-  height: 22px;
+  width: 28px;
+  height: 28px;
   background: var(--ink);
   border-radius: 50%;
   cursor: pointer;
-  border: 3px solid var(--bg);
+  border: 4px solid var(--bg);
 }
 .time-display {
   font-family: 'IBM Plex Serif', serif;
-  font-size: 28px;
+  font-size: 22px;
   font-weight: 400;
-  min-width: 100px;
+  min-width: 76px;
   text-align: right;
 }
 
 .time-metrics {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
-  gap: 12px;
-  margin-bottom: 20px;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 8px;
+  margin-bottom: 16px;
 }
 .time-metric {
   background: var(--bg);
   border-radius: 12px;
-  padding: 14px 16px;
+  padding: 12px 14px;
   border: 1px solid var(--border);
 }
 .time-metric-lbl {
-  font-size: 11px;
+  font-size: 10px;
   font-family: 'JetBrains Mono', monospace;
   text-transform: uppercase;
-  letter-spacing: 0.06em;
+  letter-spacing: 0.05em;
   color: var(--ink-faint);
   margin-bottom: 6px;
+  line-height: 1.3;
 }
-.time-metric-val { font-size: 18px; font-weight: 500; }
+.time-metric-val { font-size: 17px; font-weight: 500; }
 
 .time-story {
   background: linear-gradient(135deg, #FFF7EC, #FFFBF5);
   border-radius: 12px;
-  padding: 16px 20px;
+  padding: 14px 16px;
   border-left: 3px solid var(--sun);
-  font-size: 14px;
+  font-size: 13px;
   line-height: 1.7;
   color: var(--ink-soft);
 }
-
-/* === COMPARE TABLE === */
-.compare-wrap { overflow-x: auto; border-radius: 24px; border: 1px solid var(--border); background: var(--bg-card); }
-.compare-table {
-  display: grid;
-  grid-template-columns: 140px repeat(4, minmax(160px, 1fr));
-  min-width: 800px;
-}
-.compare-cell {
-  padding: 16px;
-  font-size: 13px;
-  border-right: 1px solid var(--border);
-  border-bottom: 1px solid var(--border);
-}
-.compare-cell:nth-child(5n) { border-right: none; }
-.compare-cell.head {
-  background: linear-gradient(180deg, var(--bg) 0%, transparent 100%);
-  font-family: 'IBM Plex Serif', serif;
-  font-weight: 500;
-  text-align: center;
-  padding: 24px 16px;
-}
-.compare-cell.head-num {
-  font-size: 32px;
-  color: var(--sun-deep);
-}
-.compare-cell.label { background: var(--bg); font-weight: 500; color: var(--ink-soft); font-size: 12px; }
 
 /* === CALLOUT === */
 .callout {
   background: linear-gradient(135deg, #1A1614 0%, #2D2521 100%);
   color: #F2EBE0;
-  border-radius: 24px;
-  padding: 48px;
-  margin: 48px 0;
+  border-radius: 20px;
+  padding: 32px 24px;
+  margin: 32px 0;
   position: relative;
   overflow: hidden;
 }
 .callout::before {
   content: '';
   position: absolute;
-  top: -100px;
-  right: -100px;
-  width: 300px;
-  height: 300px;
-  background: radial-gradient(circle, rgba(232, 132, 61, 0.2) 0%, transparent 70%);
+  top: -80px;
+  right: -80px;
+  width: 220px;
+  height: 220px;
+  background: radial-gradient(circle, rgba(232, 132, 61, 0.25) 0%, transparent 70%);
   border-radius: 50%;
 }
 .callout-eyebrow {
   font-family: 'JetBrains Mono', monospace;
-  font-size: 11px;
-  letter-spacing: 0.2em;
+  font-size: 10px;
+  letter-spacing: 0.18em;
   text-transform: uppercase;
   color: var(--sun);
-  margin-bottom: 16px;
+  margin-bottom: 14px;
 }
 .callout-title {
   font-family: 'IBM Plex Serif', serif;
-  font-size: 32px;
+  font-size: 22px;
   font-weight: 400;
-  line-height: 1.3;
-  max-width: 700px;
+  line-height: 1.4;
   position: relative;
 }
 .callout-title em { color: var(--sun); font-style: italic; }
 
+/* === COMPARE TABLE === */
+.compare-mobile {
+  background: var(--bg-card);
+  border-radius: 16px;
+  border: 1px solid var(--border);
+  overflow: hidden;
+}
+.compare-mobile-tabs {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  background: var(--bg);
+  border-bottom: 1px solid var(--border);
+}
+.compare-mobile-tab {
+  padding: 14px 4px;
+  text-align: center;
+  font-family: 'IBM Plex Serif', serif;
+  cursor: pointer;
+  border-right: 1px solid var(--border);
+  transition: all 0.2s;
+  background: transparent;
+  border-top: none;
+  border-bottom: none;
+  border-left: none;
+  font-family: inherit;
+}
+.compare-mobile-tab:last-child { border-right: none; }
+.compare-mobile-tab.active {
+  background: var(--ink);
+  color: var(--bg);
+}
+.compare-mobile-tab-num {
+  font-family: 'IBM Plex Serif', serif;
+  font-size: 22px;
+  font-weight: 500;
+  line-height: 1;
+}
+.compare-mobile-tab.active .compare-mobile-tab-num { color: var(--bg); }
+.compare-mobile-tab-unit { font-size: 10px; opacity: 0.7; font-family: 'JetBrains Mono', monospace; margin-top: 2px; }
+
+.compare-row {
+  display: grid;
+  grid-template-columns: 110px 1fr;
+  gap: 14px;
+  padding: 14px 16px;
+  border-bottom: 1px solid var(--border);
+  font-size: 13px;
+  align-items: center;
+}
+.compare-row:last-child { border-bottom: none; }
+.compare-row-label {
+  color: var(--ink-faint);
+  font-size: 12px;
+  font-weight: 500;
+}
+.compare-row-value {
+  font-weight: 500;
+  line-height: 1.4;
+}
+.compare-row-value.warn { color: var(--warn); }
+
 /* === FOOTER === */
 footer {
-  padding: 60px 24px 40px;
+  padding: 48px 20px 32px;
   border-top: 1px solid var(--border);
   text-align: center;
   color: var(--ink-faint);
   font-size: 13px;
-  margin-top: 60px;
+  margin-top: 40px;
 }
 footer .mark {
   font-family: 'IBM Plex Serif', serif;
@@ -746,107 +807,123 @@ footer .mark {
   font-size: 16px;
   color: var(--ink);
   margin-bottom: 8px;
+  line-height: 1.5;
 }
 
-/* === NAV === */
-.toc {
-  position: sticky;
-  top: 0;
-  background: rgba(250, 247, 242, 0.92);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
-  border-bottom: 1px solid var(--border);
+/* === BOTTOM NAV === */
+.bottom-nav {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border-top: 1px solid var(--border);
+  padding: 8px 0 calc(8px + var(--safe-bottom));
   z-index: 100;
-  padding: 16px 24px;
+  box-shadow: 0 -4px 20px rgba(0, 0, 0, 0.04);
 }
-.toc-inner {
-  max-width: 1140px;
+.bottom-nav-inner {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  max-width: 760px;
   margin: 0 auto;
+}
+.nav-item {
   display: flex;
+  flex-direction: column;
   align-items: center;
-  justify-content: space-between;
-  gap: 24px;
-}
-.toc-logo {
-  font-family: 'IBM Plex Serif', serif;
-  font-style: italic;
-  font-size: 18px;
-  font-weight: 500;
-}
-.toc-links {
-  display: flex;
-  gap: 24px;
-  font-size: 13px;
-}
-.toc-links a {
-  color: var(--ink-soft);
+  justify-content: center;
+  gap: 4px;
+  padding: 8px 4px;
+  color: var(--ink-faint);
   text-decoration: none;
+  font-size: 10px;
+  font-weight: 500;
   transition: color 0.2s;
+  cursor: pointer;
+  background: transparent;
+  border: none;
+  font-family: inherit;
+  border-radius: 8px;
+  min-height: 56px;
 }
-.toc-links a:hover { color: var(--sun-deep); }
-@media (max-width: 720px) { .toc-links { display: none; } }
+.nav-item:active { background: var(--bg); }
+.nav-item.active { color: var(--sun-deep); }
+.nav-item svg { width: 20px; height: 20px; flex-shrink: 0; }
 
 /* Animations */
 @keyframes fade-up {
-  from { opacity: 0; transform: translateY(20px); }
+  from { opacity: 0; transform: translateY(16px); }
   to { opacity: 1; transform: translateY(0); }
-}
-.fade-in {
-  opacity: 0;
-  animation: fade-up 0.8s ease-out forwards;
 }
 
 @keyframes pulse-soft {
   0%, 100% { opacity: 0.5; transform: scale(1); }
-  50% { opacity: 0.9; transform: scale(1.08); }
+  50% { opacity: 0.85; transform: scale(1.06); }
 }
-.pulse-soft { animation: pulse-soft 3s ease-in-out infinite; transform-origin: center; }
+.pulse-soft { animation: pulse-soft 3s ease-in-out infinite; transform-origin: center; transform-box: fill-box; }
 
-@keyframes drop-anim {
-  0% { transform: translateY(0); opacity: 0; }
-  20% { opacity: 1; }
-  80% { opacity: 1; }
-  100% { transform: translateY(28px); opacity: 0; }
+/* Tablet+ improvements */
+@media (min-width: 768px) {
+  .container { padding: 0 32px; }
+  .hero { padding: 80px 32px 60px; }
+  .hero-title { font-size: 64px; }
+  .hero-lead { font-size: 18px; }
+  .hero-illustration { width: 540px; height: 540px; right: -10%; top: 5%; opacity: 0.6; }
+  section { padding: 80px 0 60px; }
+  .section-title { font-size: 44px; }
+  .section-lead { font-size: 17px; }
+  .analogy-card { padding: 20px; gap: 16px; }
+  .app-grid { grid-template-columns: repeat(2, 1fr); }
+  .size-row { gap: 12px; }
+  .size-btn { padding: 18px 8px; min-height: 96px; }
+  .size-btn-num { font-size: 32px; }
+  .size-stats { grid-template-columns: repeat(4, 1fr); }
+  .surge-controls { grid-template-columns: repeat(3, 1fr); }
+  .time-metrics { grid-template-columns: repeat(4, 1fr); }
+  .compare-row { grid-template-columns: 140px 1fr 1fr 1fr 1fr; }
+  .compare-mobile-tabs.desktop-extra { grid-template-columns: 140px repeat(4, 1fr); }
+  .callout { padding: 48px; }
+  .callout-title { font-size: 28px; }
+  .bottom-nav { display: none; }
+  body { padding-bottom: 0; }
 }
-.water-drop { animation: drop-anim 1.5s linear infinite; transform-origin: center; transform-box: fill-box; }
 
-@keyframes spin-blade { to { transform: rotate(360deg); } }
-.spin-blade { animation: spin-blade 0.6s linear infinite; transform-origin: center; transform-box: fill-box; }
+/* Smaller screens fine-tune */
+@media (max-width: 360px) {
+  .hero-title { font-size: 30px; }
+  .section-title { font-size: 24px; }
+  .size-btn-num { font-size: 24px; }
+  .surge-stat-val { font-size: 18px; }
+  .container { padding: 0 16px; }
+  .nav-item { font-size: 9px; }
+  .compare-row { grid-template-columns: 90px 1fr; gap: 10px; padding: 12px; }
+}
 
 </style>
 </head>
 <body>
 
-<nav class="toc">
-<div class="toc-inner">
-<div class="toc-logo">Solar · ระบบน้ำ</div>
-<div class="toc-links">
-<a href="#analogy">การเปรียบเทียบ</a>
-<a href="#cases">6 สถานการณ์</a>
-<a href="#timeline">24 ชั่วโมง</a>
-<a href="#surge">Surge</a>
-<a href="#sizes">เลือกขนาด</a>
-</div>
-</div>
-</nav>
-
-<header class="hero">
-<svg class="hero-illustration" viewBox="0 0 720 720" aria-hidden="true">
+<!-- ============ HERO ============ -->
+<header class="hero" id="top">
+<svg class="hero-illustration" viewBox="0 0 380 380" aria-hidden="true">
 <g class="hero-rays" opacity="0.15">
-<line x1="360" y1="80" x2="360" y2="20" stroke="#E8843D" stroke-width="2" stroke-linecap="round"/>
-<line x1="360" y1="640" x2="360" y2="700" stroke="#E8843D" stroke-width="2" stroke-linecap="round"/>
-<line x1="80" y1="360" x2="20" y2="360" stroke="#E8843D" stroke-width="2" stroke-linecap="round"/>
-<line x1="640" y1="360" x2="700" y2="360" stroke="#E8843D" stroke-width="2" stroke-linecap="round"/>
-<line x1="160" y1="160" x2="120" y2="120" stroke="#E8843D" stroke-width="2" stroke-linecap="round"/>
-<line x1="560" y1="560" x2="600" y2="600" stroke="#E8843D" stroke-width="2" stroke-linecap="round"/>
-<line x1="160" y1="560" x2="120" y2="600" stroke="#E8843D" stroke-width="2" stroke-linecap="round"/>
-<line x1="560" y1="160" x2="600" y2="120" stroke="#E8843D" stroke-width="2" stroke-linecap="round"/>
+<line x1="190" y1="50" x2="190" y2="20" stroke="#E8843D" stroke-width="2" stroke-linecap="round"/>
+<line x1="190" y1="330" x2="190" y2="360" stroke="#E8843D" stroke-width="2" stroke-linecap="round"/>
+<line x1="50" y1="190" x2="20" y2="190" stroke="#E8843D" stroke-width="2" stroke-linecap="round"/>
+<line x1="330" y1="190" x2="360" y2="190" stroke="#E8843D" stroke-width="2" stroke-linecap="round"/>
+<line x1="90" y1="90" x2="65" y2="65" stroke="#E8843D" stroke-width="2" stroke-linecap="round"/>
+<line x1="290" y1="290" x2="315" y2="315" stroke="#E8843D" stroke-width="2" stroke-linecap="round"/>
+<line x1="90" y1="290" x2="65" y2="315" stroke="#E8843D" stroke-width="2" stroke-linecap="round"/>
+<line x1="290" y1="90" x2="315" y2="65" stroke="#E8843D" stroke-width="2" stroke-linecap="round"/>
 </g>
 <g class="hero-sun">
-<circle cx="360" cy="320" r="180" fill="#E8843D" opacity="0.1"/>
-<circle cx="360" cy="320" r="140" fill="#E8843D" opacity="0.2"/>
-<circle cx="360" cy="320" r="100" fill="#F2A057"/>
-<circle cx="360" cy="320" r="70" fill="#FCDE5A"/>
+<circle cx="190" cy="190" r="140" fill="#E8843D" opacity="0.1"/>
+<circle cx="190" cy="190" r="100" fill="#E8843D" opacity="0.2"/>
+<circle cx="190" cy="190" r="70" fill="#F2A057"/>
+<circle cx="190" cy="190" r="48" fill="#FCDE5A"/>
 </g>
 </svg>
 
@@ -854,21 +931,20 @@ footer .mark {
 <div class="hero-eyebrow">a beginner's guide · solar power</div>
 <h1 class="hero-title">
 ติดตั้ง<em>โซล่าเซลล์</em>
-<br>
 ก็เหมือน<span class="accent-water">ทำระบบน้ำ</span>
-<br>
 ที่บ้าน
 </h1>
 <p class="hero-lead">
-ไฟฟ้ากับน้ำมีพฤติกรรมคล้ายกันมาก · เมื่อเข้าใจระบบประปาแล้ว เข้าใจระบบโซล่าเซลล์ได้ทันที · เรียนรู้ผ่านภาพจำลองและตัวเล่นแบบ interactive ที่ออกแบบให้คนทั่วไปเข้าใจได้ใน 10 นาที
+ไฟฟ้ากับน้ำมีพฤติกรรมคล้ายกันมาก · เมื่อเข้าใจระบบประปาแล้ว เข้าใจระบบโซล่าเซลล์ได้ทันที · เรียนรู้ผ่านภาพจำลองและตัวเล่นที่ออกแบบให้คนทั่วไปเข้าใจได้ใน 10 นาที
 </p>
+
 <div class="hero-stats">
 <div>
 <div class="hero-stat-num">6</div>
-<div class="hero-stat-lbl">สถานการณ์ใช้งาน</div>
+<div class="hero-stat-lbl">สถานการณ์</div>
 </div>
 <div>
-<div class="hero-stat-num">24<span style="font-size:18px">h</span></div>
+<div class="hero-stat-num">24<span style="font-size:14px">h</span></div>
 <div class="hero-stat-lbl">ตัวเลื่อนเวลา</div>
 </div>
 <div>
@@ -876,239 +952,135 @@ footer .mark {
 <div class="hero-stat-lbl">ขนาด Inverter</div>
 </div>
 </div>
+
+<button class="hero-cta" onclick="document.getElementById('analogy').scrollIntoView({behavior:'smooth'})">
+เริ่มเรียนรู้
+<svg class="hero-cta-arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12l7 7 7-7"/></svg>
+</button>
 </div>
 </header>
 
-<!-- ============ SECTION: ANALOGY ============ -->
+<!-- ============ ANALOGY ============ -->
 <section id="analogy">
 <div class="container">
 <div class="section-eyebrow">การเปรียบเทียบ</div>
 <h2 class="section-title">ทุกอย่างในระบบไฟฟ้า มี<em>คู่ที่เหมือนกัน</em>ในระบบน้ำ</h2>
 <p class="section-lead">
-ไฟฟ้ามองไม่เห็น แต่น้ำมองเห็น เลยใช้น้ำเป็นแบบจำลองเข้าใจไฟฟ้าได้ดี · ลองดูคู่เปรียบทั้ง 7 รายการ แล้วจะรู้สึกว่า solar ไม่น่ากลัวเลย
+ไฟฟ้ามองไม่เห็น แต่น้ำมองเห็น เลยใช้น้ำเป็นแบบจำลองได้ดี · ลองดูคู่เปรียบทั้ง 7 รายการ
 </p>
 
-<div class="analogy-grid">
-
-<div class="analogy-row">
-<div class="analogy-side electric">
-<div class="analogy-icon">
-<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
-<path d="M13 2 L4 14 L12 14 L11 22 L20 10 L12 10 Z" stroke-linejoin="round"/>
-</svg>
+<div class="analogy-card">
+<div class="analogy-icon-big electric">
+<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M13 2 L4 14 L12 14 L11 22 L20 10 L12 10 Z" stroke-linejoin="round"/></svg>
 </div>
-<div>
-<div class="analogy-name">แรงดันไฟ (Voltage)</div>
-<div class="analogy-desc">หน่วย: โวลต์</div>
+<div class="analogy-pair-text">
+<div class="analogy-pair-row">
+<span class="analogy-pair-name">แรงดันไฟ</span>
+<span class="analogy-equal">=</span>
+<span class="analogy-pair-water">ความสูงหอน้ำ</span>
 </div>
-</div>
-<div class="analogy-equiv">≡</div>
-<div class="analogy-side water">
-<div class="analogy-icon">
-<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
-<path d="M12 3 L8 13 Q8 18 12 18 Q16 18 16 13 Z" stroke-linejoin="round"/>
-</svg>
-</div>
-<div>
-<div class="analogy-name">ความสูงของหอน้ำ</div>
-<div class="analogy-desc">ยิ่งสูง น้ำยิ่งแรง</div>
-</div>
+<div class="analogy-pair-desc">ยิ่งสูง · ยิ่งแรง</div>
 </div>
 </div>
 
-<div class="analogy-row">
-<div class="analogy-side electric">
-<div class="analogy-icon">
-<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
-<path d="M3 12 L21 12 M3 8 L21 8 M3 16 L21 16" stroke-linecap="round"/>
-</svg>
+<div class="analogy-card">
+<div class="analogy-icon-big electric">
+<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 12 L21 12 M3 8 L21 8 M3 16 L21 16" stroke-linecap="round"/></svg>
 </div>
-<div>
-<div class="analogy-name">กระแสไฟ (Current)</div>
-<div class="analogy-desc">หน่วย: แอมป์</div>
+<div class="analogy-pair-text">
+<div class="analogy-pair-row">
+<span class="analogy-pair-name">กระแสไฟ</span>
+<span class="analogy-equal">=</span>
+<span class="analogy-pair-water">อัตราการไหล</span>
 </div>
-</div>
-<div class="analogy-equiv">≡</div>
-<div class="analogy-side water">
-<div class="analogy-icon">
-<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
-<path d="M3 12 Q9 8 15 12 Q21 16 21 12" stroke-linecap="round" fill="none"/>
-<path d="M3 7 Q9 3 15 7 Q21 11 21 7" stroke-linecap="round" fill="none"/>
-<path d="M3 17 Q9 13 15 17 Q21 21 21 17" stroke-linecap="round" fill="none"/>
-</svg>
-</div>
-<div>
-<div class="analogy-name">อัตราการไหลของน้ำ</div>
-<div class="analogy-desc">ลิตร/วินาที</div>
-</div>
+<div class="analogy-pair-desc">ลิตรต่อวินาที</div>
 </div>
 </div>
 
-<div class="analogy-row">
-<div class="analogy-side electric">
-<div class="analogy-icon">
-<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
-<rect x="3" y="11" width="18" height="2" rx="1" fill="currentColor"/>
-</svg>
+<div class="analogy-card">
+<div class="analogy-icon-big electric">
+<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="11" width="18" height="2" rx="1" fill="currentColor"/></svg>
 </div>
-<div>
-<div class="analogy-name">สายไฟ</div>
-<div class="analogy-desc">ทางผ่านอิเล็กตรอน</div>
+<div class="analogy-pair-text">
+<div class="analogy-pair-row">
+<span class="analogy-pair-name">สายไฟ</span>
+<span class="analogy-equal">=</span>
+<span class="analogy-pair-water">ท่อน้ำ</span>
 </div>
-</div>
-<div class="analogy-equiv">≡</div>
-<div class="analogy-side water">
-<div class="analogy-icon">
-<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
-<rect x="3" y="9" width="18" height="6" rx="3"/>
-</svg>
-</div>
-<div>
-<div class="analogy-name">ท่อน้ำ</div>
-<div class="analogy-desc">ทางผ่านน้ำ</div>
-</div>
+<div class="analogy-pair-desc">ทางผ่าน</div>
 </div>
 </div>
 
-<div class="analogy-row">
-<div class="analogy-side electric">
-<div class="analogy-icon">
-<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
-<rect x="4" y="6" width="16" height="12" rx="1"/>
-<line x1="9" y1="6" x2="9" y2="18"/>
-<line x1="14" y1="6" x2="14" y2="18"/>
-<line x1="4" y1="12" x2="20" y2="12"/>
-</svg>
+<div class="analogy-card">
+<div class="analogy-icon-big electric">
+<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="4" y="6" width="16" height="12" rx="1"/><line x1="9" y1="6" x2="9" y2="18"/><line x1="14" y1="6" x2="14" y2="18"/><line x1="4" y1="12" x2="20" y2="12"/></svg>
 </div>
-<div>
-<div class="analogy-name">แผงโซล่าเซลล์</div>
-<div class="analogy-desc">สร้างแรงดันจากแสง</div>
+<div class="analogy-pair-text">
+<div class="analogy-pair-row">
+<span class="analogy-pair-name">แผงโซล่า</span>
+<span class="analogy-equal">=</span>
+<span class="analogy-pair-water">ปั๊มพลังแสง</span>
 </div>
-</div>
-<div class="analogy-equiv">≡</div>
-<div class="analogy-side water">
-<div class="analogy-icon">
-<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
-<circle cx="12" cy="12" r="6"/>
-<path d="M12 6 L13 12 L11 12 Z" fill="currentColor"/>
-<circle cx="12" cy="12" r="1.5" fill="currentColor"/>
-</svg>
-</div>
-<div>
-<div class="analogy-name">ปั๊มน้ำพลังแสง</div>
-<div class="analogy-desc">ดันน้ำขึ้นหอเก็บ</div>
-</div>
+<div class="analogy-pair-desc">สร้างแรงดันจากแสง</div>
 </div>
 </div>
 
-<div class="analogy-row">
-<div class="analogy-side electric">
-<div class="analogy-icon">
-<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
-<rect x="6" y="6" width="12" height="14" rx="1"/>
-<rect x="9" y="3" width="6" height="3"/>
-<line x1="9" y1="11" x2="15" y2="11"/>
-</svg>
+<div class="analogy-card">
+<div class="analogy-icon-big electric">
+<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="6" y="6" width="12" height="14" rx="1"/><rect x="9" y="3" width="6" height="3"/><line x1="9" y1="11" x2="15" y2="11"/></svg>
 </div>
-<div>
-<div class="analogy-name">แบตเตอรี่</div>
-<div class="analogy-desc">เก็บพลังงานไว้ใช้</div>
+<div class="analogy-pair-text">
+<div class="analogy-pair-row">
+<span class="analogy-pair-name">แบตเตอรี่</span>
+<span class="analogy-equal">=</span>
+<span class="analogy-pair-water">แท็งก์เก็บน้ำ</span>
 </div>
-</div>
-<div class="analogy-equiv">≡</div>
-<div class="analogy-side water">
-<div class="analogy-icon">
-<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
-<rect x="4" y="6" width="16" height="14" rx="2"/>
-<path d="M4 12 L20 12" opacity="0.5"/>
-</svg>
-</div>
-<div>
-<div class="analogy-name">แท็งก์เก็บน้ำ</div>
-<div class="analogy-desc">เก็บไว้ใช้กลางคืน</div>
-</div>
+<div class="analogy-pair-desc">เก็บไว้ใช้กลางคืน</div>
 </div>
 </div>
 
-<div class="analogy-row">
-<div class="analogy-side electric">
-<div class="analogy-icon">
-<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
-<rect x="3" y="5" width="18" height="14" rx="2"/>
-<path d="M7 12 L9 9 L11 14 L13 10 L15 13 L17 11" stroke-linecap="round" stroke-linejoin="round"/>
-</svg>
+<div class="analogy-card">
+<div class="analogy-icon-big electric">
+<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M7 12 L9 9 L11 14 L13 10 L15 13 L17 11" stroke-linecap="round" stroke-linejoin="round"/></svg>
 </div>
-<div>
-<div class="analogy-name">Inverter</div>
-<div class="analogy-desc">เปลี่ยน DC → AC</div>
+<div class="analogy-pair-text">
+<div class="analogy-pair-row">
+<span class="analogy-pair-name">Inverter</span>
+<span class="analogy-equal">=</span>
+<span class="analogy-pair-water">ปั๊มแรงดันคงที่</span>
 </div>
-</div>
-<div class="analogy-equiv">≡</div>
-<div class="analogy-side water">
-<div class="analogy-icon">
-<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
-<circle cx="12" cy="12" r="7"/>
-<path d="M12 8 L14 12 L10 12 Z" fill="currentColor"/>
-<path d="M5 12 L2 12 M22 12 L19 12" stroke-linecap="round"/>
-</svg>
-</div>
-<div>
-<div class="analogy-name">ปั๊มแรงดันคงที่</div>
-<div class="analogy-desc">ปรับน้ำให้ใช้ได้</div>
-</div>
+<div class="analogy-pair-desc">เปลี่ยน DC เป็น AC</div>
 </div>
 </div>
 
-<div class="analogy-row">
-<div class="analogy-side electric">
-<div class="analogy-icon">
-<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
-<line x1="3" y1="8" x2="21" y2="8"/>
-<line x1="3" y1="16" x2="21" y2="16"/>
-<circle cx="7" cy="8" r="1.5" fill="currentColor"/>
-<circle cx="13" cy="8" r="1.5" fill="currentColor"/>
-<circle cx="19" cy="8" r="1.5" fill="currentColor"/>
-<circle cx="7" cy="16" r="1.5" fill="currentColor"/>
-<circle cx="13" cy="16" r="1.5" fill="currentColor"/>
-<circle cx="19" cy="16" r="1.5" fill="currentColor"/>
-</svg>
+<div class="analogy-card">
+<div class="analogy-icon-big electric">
+<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><line x1="3" y1="8" x2="21" y2="8"/><line x1="3" y1="16" x2="21" y2="16"/><circle cx="7" cy="8" r="1.5" fill="currentColor"/><circle cx="13" cy="8" r="1.5" fill="currentColor"/><circle cx="19" cy="8" r="1.5" fill="currentColor"/></svg>
 </div>
-<div>
-<div class="analogy-name">การไฟฟ้า (กริด)</div>
-<div class="analogy-desc">ระบบใหญ่ทั่วประเทศ</div>
+<div class="analogy-pair-text">
+<div class="analogy-pair-row">
+<span class="analogy-pair-name">การไฟฟ้า</span>
+<span class="analogy-equal">=</span>
+<span class="analogy-pair-water">การประปา</span>
 </div>
-</div>
-<div class="analogy-equiv">≡</div>
-<div class="analogy-side water">
-<div class="analogy-icon">
-<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
-<rect x="4" y="3" width="16" height="6" rx="1"/>
-<rect x="4" y="11" width="16" height="6" rx="1"/>
-<rect x="4" y="19" width="16" height="2" rx="1"/>
-</svg>
-</div>
-<div>
-<div class="analogy-name">การประปา</div>
-<div class="analogy-desc">น้ำเข้าบ้าน</div>
-</div>
+<div class="analogy-pair-desc">ระบบใหญ่</div>
 </div>
 </div>
 
-</div>
 </div>
 </section>
 
-<!-- ============ SECTION: 6 CASES ============ -->
+<!-- ============ 6 CASES ============ -->
 <section id="cases">
 <div class="container">
 <div class="section-eyebrow">สถานการณ์</div>
-<h2 class="section-title">6 รูปแบบการทำงาน · <em class="water-em">น้ำไหลทางไหน?</em></h2>
+<h2 class="section-title">6 รูปแบบ · <em class="water-em">น้ำไหลทางไหน?</em></h2>
 <p class="section-lead">
-ระบบโซล่าเซลล์ทำงานต่างกันในแต่ละสถานการณ์ · ลองคลิกแต่ละกรณีดูว่าน้ำ (= ไฟฟ้า) ไหลไปทางไหน · ท่อสีส้มคือจากปั๊ม สีเขียวจากแท็งก์ สีเทาจากประปา
+ลองคลิกแต่ละกรณีดูว่าน้ำไหลไปทางไหน · ท่อสีส้มจากปั๊ม สีเขียวจากแท็งก์ สีเทาจากประปา
 </p>
 
 <div class="sim-frame">
-<div class="tabs" id="caseTabs">
+<div class="tabs-scroll" id="caseTabs">
 <button class="tab active" data-case="A">A · กลางวันแดดแรง</button>
 <button class="tab" data-case="B">B · ไฟดับ ไม่มีแบต</button>
 <button class="tab" data-case="C">C · Hybrid กลางวัน</button>
@@ -1118,57 +1090,55 @@ footer .mark {
 </div>
 
 <div class="sim-stage">
-<svg class="sim-svg" viewBox="0 0 680 360" id="caseSvg">
+<svg class="sim-svg" viewBox="0 0 400 360" id="caseSvg">
 <defs>
 <marker id="arrEnd" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
 <path d="M2 1L8 5L2 9" fill="none" stroke="context-stroke" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
 </marker>
 </defs>
 
-<circle id="caseSun" cx="100" cy="60" r="22" fill="#F2A057"/>
-<circle id="caseSunRing" cx="100" cy="60" r="32" fill="none" stroke="#E8843D" stroke-width="0.5" opacity="0.5"/>
+<circle id="caseSun" cx="60" cy="40" r="20" fill="#F2A057"/>
+<circle id="caseSunRing" cx="60" cy="40" r="28" fill="none" stroke="#E8843D" stroke-width="0.5" opacity="0.5"/>
 
-<g transform="translate(60, 100)">
-<rect x="0" y="0" width="80" height="60" rx="3" fill="#2D5A8C" stroke="#1A3D63" stroke-width="0.5"/>
-<line x1="20" y1="0" x2="20" y2="60" stroke="#5A8FBC" stroke-width="0.5"/>
-<line x1="40" y1="0" x2="40" y2="60" stroke="#5A8FBC" stroke-width="0.5"/>
-<line x1="60" y1="0" x2="60" y2="60" stroke="#5A8FBC" stroke-width="0.5"/>
-<line x1="0" y1="30" x2="80" y2="30" stroke="#5A8FBC" stroke-width="0.5"/>
+<g transform="translate(30, 80)">
+<rect x="0" y="0" width="64" height="48" rx="3" fill="#2D5A8C" stroke="#1A3D63" stroke-width="0.5"/>
+<line x1="16" y1="0" x2="16" y2="48" stroke="#5A8FBC" stroke-width="0.5"/>
+<line x1="32" y1="0" x2="32" y2="48" stroke="#5A8FBC" stroke-width="0.5"/>
+<line x1="48" y1="0" x2="48" y2="48" stroke="#5A8FBC" stroke-width="0.5"/>
+<line x1="0" y1="24" x2="64" y2="24" stroke="#5A8FBC" stroke-width="0.5"/>
 </g>
-<text x="100" y="180" text-anchor="middle" font-size="13" font-weight="500" fill="#1A1614">แผง · ปั๊ม</text>
-<text x="100" y="196" text-anchor="middle" font-size="11" fill="#8A8079">โดนแสงแดด</text>
+<text x="62" y="148" text-anchor="middle" font-size="13" font-weight="500" fill="#1A1614" font-family="'IBM Plex Sans Thai'">แผง</text>
 
-<rect x="290" y="100" width="100" height="80" rx="6" fill="#FFFBF5" stroke="#8A8079" stroke-width="0.5"/>
-<rect x="305" y="115" width="20" height="22" rx="1" fill="#F9E5D0" stroke="#B85A1A" stroke-width="0.5"/>
-<rect x="335" y="120" width="14" height="8" rx="1" fill="#DCE8F2" stroke="#1A3D63" stroke-width="0.5"/>
-<rect x="355" y="115" width="20" height="22" rx="1" fill="#E0EAD8" stroke="#4A7C3F" stroke-width="0.5"/>
-<text x="340" y="160" text-anchor="middle" font-size="13" font-weight="500" fill="#1A1614">บ้าน</text>
-<text x="340" y="174" text-anchor="middle" font-size="11" fill="#8A8079">ใช้น้ำ</text>
+<rect x="160" y="80" width="80" height="60" rx="6" fill="#FFFBF5" stroke="#8A8079" stroke-width="0.5"/>
+<rect x="172" y="92" width="16" height="18" rx="1" fill="#F9E5D0" stroke="#B85A1A" stroke-width="0.5"/>
+<rect x="195" y="96" width="12" height="6" rx="1" fill="#DCE8F2" stroke="#1A3D63" stroke-width="0.5"/>
+<rect x="214" y="92" width="16" height="18" rx="1" fill="#E0EAD8" stroke="#4A7C3F" stroke-width="0.5"/>
+<text x="200" y="158" text-anchor="middle" font-size="13" font-weight="500" fill="#1A1614" font-family="'IBM Plex Sans Thai'">บ้าน</text>
 
-<rect x="60" y="240" width="100" height="100" rx="4" fill="#FFFFFF" stroke="#4A7C3F" stroke-width="0.5"/>
-<rect id="batLevel" x="60" y="280" width="100" height="60" rx="0" fill="#A8C99B" opacity="0.7"/>
-<text x="110" y="270" text-anchor="middle" font-size="13" font-weight="500" fill="#1A1614">แท็งก์</text>
-<text id="batPct" x="110" y="316" text-anchor="middle" font-size="11" font-weight="500" fill="#2A4A1F">SOC 60%</text>
+<rect x="30" y="200" width="80" height="80" rx="4" fill="#FFFFFF" stroke="#4A7C3F" stroke-width="0.5"/>
+<rect id="batLevel" x="30" y="232" width="80" height="48" rx="0" fill="#A8C99B" opacity="0.7"/>
+<text x="70" y="226" text-anchor="middle" font-size="13" font-weight="500" fill="#1A1614" font-family="'IBM Plex Sans Thai'">แท็งก์</text>
+<text id="batPct" x="70" y="296" text-anchor="middle" font-size="11" font-weight="500" fill="#2A4A1F" font-family="'JetBrains Mono'">SOC 60%</text>
 
-<rect x="540" y="240" width="100" height="100" rx="4" fill="#FFFFFF" stroke="#5C544D" stroke-width="0.5"/>
-<rect x="555" y="255" width="70" height="14" rx="2" fill="#D5CDC0"/>
-<rect x="555" y="275" width="70" height="14" rx="2" fill="#D5CDC0" opacity="0.7"/>
-<rect x="555" y="295" width="70" height="14" rx="2" fill="#D5CDC0"/>
-<text x="590" y="328" text-anchor="middle" font-size="13" font-weight="500" fill="#1A1614">ประปา</text>
+<rect x="290" y="200" width="80" height="80" rx="4" fill="#FFFFFF" stroke="#5C544D" stroke-width="0.5"/>
+<rect x="302" y="212" width="56" height="11" rx="2" fill="#D5CDC0"/>
+<rect x="302" y="228" width="56" height="11" rx="2" fill="#D5CDC0" opacity="0.7"/>
+<rect x="302" y="244" width="56" height="11" rx="2" fill="#D5CDC0"/>
+<text x="330" y="296" text-anchor="middle" font-size="13" font-weight="500" fill="#1A1614" font-family="'IBM Plex Sans Thai'">ประปา</text>
 
-<path id="cp1" class="flow-pipe active" d="M140 130 L290 130" stroke="#E8843D" stroke-width="4" marker-end="url(#arrEnd)"/>
-<path id="cp2" class="flow-pipe active" d="M140 150 Q140 240 80 280" stroke="#E8843D" stroke-width="4" marker-end="url(#arrEnd)"/>
-<path id="cp3" class="flow-pipe off" d="M390 140 Q470 140 540 270" stroke="#4A7C3F" stroke-width="4" marker-end="url(#arrEnd)"/>
-<path id="cp4" class="flow-pipe off" d="M160 290 Q230 290 290 160" stroke="#4A7C3F" stroke-width="4" marker-end="url(#arrEnd)"/>
-<path id="cp5" class="flow-pipe off" d="M540 290 Q470 290 390 160" stroke="#5C544D" stroke-width="4" marker-end="url(#arrEnd)"/>
+<path id="cp1" class="flow-pipe active" d="M94 102 L160 102" stroke="#E8843D" stroke-width="3" marker-end="url(#arrEnd)"/>
+<path id="cp2" class="flow-pipe active" d="M94 120 Q94 200 50 232" stroke="#E8843D" stroke-width="3" marker-end="url(#arrEnd)"/>
+<path id="cp3" class="flow-pipe off" d="M240 110 Q280 110 290 230" stroke="#4A7C3F" stroke-width="3" marker-end="url(#arrEnd)"/>
+<path id="cp4" class="flow-pipe off" d="M110 240 Q150 240 160 130" stroke="#4A7C3F" stroke-width="3" marker-end="url(#arrEnd)"/>
+<path id="cp5" class="flow-pipe off" d="M290 240 Q250 240 240 130" stroke="#5C544D" stroke-width="3" marker-end="url(#arrEnd)"/>
 
 <g id="caseXmark" style="display:none">
-<line x1="180" y1="50" x2="220" y2="90" stroke="#C84A2C" stroke-width="3" stroke-linecap="round"/>
-<line x1="220" y1="50" x2="180" y2="90" stroke="#C84A2C" stroke-width="3" stroke-linecap="round"/>
+<line x1="105" y1="35" x2="135" y2="65" stroke="#C84A2C" stroke-width="3" stroke-linecap="round"/>
+<line x1="135" y1="35" x2="105" y2="65" stroke="#C84A2C" stroke-width="3" stroke-linecap="round"/>
 </g>
 <g id="gridXmark" style="display:none">
-<line x1="565" y1="240" x2="615" y2="290" stroke="#C84A2C" stroke-width="3" stroke-linecap="round"/>
-<line x1="615" y1="240" x2="565" y2="290" stroke="#C84A2C" stroke-width="3" stroke-linecap="round"/>
+<line x1="305" y1="200" x2="355" y2="250" stroke="#C84A2C" stroke-width="3" stroke-linecap="round"/>
+<line x1="355" y1="200" x2="305" y2="250" stroke="#C84A2C" stroke-width="3" stroke-linecap="round"/>
 </g>
 </svg>
 </div>
@@ -1179,21 +1149,21 @@ footer .mark {
 </div>
 
 <div class="legend">
-<div><span class="legend-dot" style="background:#E8843D"></span>น้ำจากปั๊ม (ไฟจากแผง)</div>
-<div><span class="legend-dot" style="background:#4A7C3F"></span>น้ำจากแท็งก์ (ไฟจากแบต)</div>
-<div><span class="legend-dot" style="background:#5C544D"></span>น้ำจากประปา (ไฟจากกริด)</div>
+<div class="legend-row"><span class="legend-dot" style="background:#E8843D"></span><span>น้ำจากปั๊ม · ไฟจากแผง</span></div>
+<div class="legend-row"><span class="legend-dot" style="background:#4A7C3F"></span><span>น้ำจากแท็งก์ · ไฟจากแบต</span></div>
+<div class="legend-row"><span class="legend-dot" style="background:#5C544D"></span><span>น้ำจากประปา · ไฟจากกริด</span></div>
 </div>
 </div>
 </div>
 </section>
 
-<!-- ============ SECTION: 24 HOUR TIMELINE ============ -->
+<!-- ============ TIMELINE ============ -->
 <section id="timeline">
 <div class="container">
 <div class="section-eyebrow">ตลอด 24 ชั่วโมง</div>
 <h2 class="section-title">หนึ่งวัน <em>ในชีวิตของระบบ Hybrid</em></h2>
 <p class="section-lead">
-ลากแถบเลื่อนเพื่อดูว่าระบบทำงานอย่างไรในแต่ละช่วงเวลา · เห็นแท็งก์ (แบต) เพิ่ม-ลด · ดูปั๊ม (แผง) ทำงานตามแสงแดด
+ลากแถบเลื่อนเพื่อดูระบบทำงานในแต่ละช่วงเวลา · ดูแท็งก์เพิ่ม-ลด ปั๊มทำงานตามแสงแดด
 </p>
 
 <div class="timeline-frame">
@@ -1216,7 +1186,7 @@ footer .mark {
 <div class="time-metric-val" id="tmHome">2.0 kW</div>
 </div>
 <div class="time-metric">
-<div class="time-metric-lbl">แท็งก์ · SOC</div>
+<div class="time-metric-lbl">แท็งก์ SOC</div>
 <div class="time-metric-val" id="tmBat" style="color:#4A7C3F">75%</div>
 </div>
 <div class="time-metric">
@@ -1225,22 +1195,22 @@ footer .mark {
 </div>
 </div>
 
-<svg viewBox="0 0 680 180" style="width:100%;margin:24px 0">
-<line x1="40" y1="20" x2="40" y2="140" stroke="#8A8079" stroke-width="0.5"/>
-<line x1="40" y1="140" x2="640" y2="140" stroke="#8A8079" stroke-width="0.5"/>
-<text x="35" y="28" text-anchor="end" font-size="11" fill="#8A8079">5kW</text>
-<text x="35" y="84" text-anchor="end" font-size="11" fill="#8A8079">2.5</text>
-<text x="35" y="144" text-anchor="end" font-size="11" fill="#8A8079">0</text>
-<text x="40" y="160" text-anchor="middle" font-size="11" fill="#8A8079">0</text>
-<text x="190" y="160" text-anchor="middle" font-size="11" fill="#8A8079">6</text>
-<text x="340" y="160" text-anchor="middle" font-size="11" fill="#8A8079">12</text>
-<text x="490" y="160" text-anchor="middle" font-size="11" fill="#8A8079">18</text>
-<text x="640" y="160" text-anchor="middle" font-size="11" fill="#8A8079">24</text>
-<text x="340" y="178" text-anchor="middle" font-size="11" fill="#8A8079">เวลา (ชม.)</text>
-<path d="M 40 140 L 165 140 Q 180 140 195 130 Q 270 90 340 30 Q 410 90 485 130 Q 500 140 515 140 L 640 140 Z" fill="#F9E5D0" opacity="0.5"/>
-<path d="M 40 140 L 165 140 Q 180 140 195 130 Q 270 90 340 30 Q 410 90 485 130 Q 500 140 515 140" fill="none" stroke="#B85A1A" stroke-width="1.5"/>
-<line id="tlCursor" x1="340" y1="20" x2="340" y2="140" stroke="#C84A2C" stroke-width="1.5" stroke-dasharray="3 3"/>
-<circle id="tlDot" cx="340" cy="30" r="5" fill="#C84A2C"/>
+<svg viewBox="0 0 360 160" style="width:100%;margin:16px 0">
+<line x1="30" y1="20" x2="30" y2="120" stroke="#8A8079" stroke-width="0.5"/>
+<line x1="30" y1="120" x2="340" y2="120" stroke="#8A8079" stroke-width="0.5"/>
+<text x="26" y="26" text-anchor="end" font-size="10" fill="#8A8079">5kW</text>
+<text x="26" y="74" text-anchor="end" font-size="10" fill="#8A8079">2.5</text>
+<text x="26" y="124" text-anchor="end" font-size="10" fill="#8A8079">0</text>
+<text x="30" y="138" text-anchor="middle" font-size="10" fill="#8A8079">0</text>
+<text x="108" y="138" text-anchor="middle" font-size="10" fill="#8A8079">6</text>
+<text x="185" y="138" text-anchor="middle" font-size="10" fill="#8A8079">12</text>
+<text x="262" y="138" text-anchor="middle" font-size="10" fill="#8A8079">18</text>
+<text x="340" y="138" text-anchor="middle" font-size="10" fill="#8A8079">24</text>
+<text x="185" y="154" text-anchor="middle" font-size="10" fill="#8A8079">เวลา (ชม.)</text>
+<path d="M 30 120 L 95 120 Q 105 120 115 110 Q 150 75 185 25 Q 220 75 255 110 Q 265 120 275 120 L 340 120 Z" fill="#F9E5D0" opacity="0.5"/>
+<path d="M 30 120 L 95 120 Q 105 120 115 110 Q 150 75 185 25 Q 220 75 255 110 Q 265 120 275 120" fill="none" stroke="#B85A1A" stroke-width="1.5"/>
+<line id="tlCursor" x1="185" y1="20" x2="185" y2="120" stroke="#C84A2C" stroke-width="1.5" stroke-dasharray="3 3"/>
+<circle id="tlDot" cx="185" cy="25" r="5" fill="#C84A2C"/>
 </svg>
 
 <div class="time-story" id="tlStory"></div>
@@ -1253,18 +1223,18 @@ footer .mark {
 <div class="callout">
 <div class="callout-eyebrow">หลักการสำคัญ</div>
 <div class="callout-title">
-แผงโซล่าก็เหมือน<em>ปั๊มน้ำที่ใช้แสง</em> · ส่วนแบตเตอรี่ก็เหมือน<em>แท็งก์น้ำ</em>ที่เก็บไว้ใช้ตอนไม่มีปั๊ม
+แผงโซล่าเหมือน<em>ปั๊มน้ำที่ใช้แสง</em> · แบตเตอรี่เหมือน<em>แท็งก์น้ำ</em>ที่เก็บไว้ใช้ตอนไม่มีปั๊ม
 </div>
 </div>
 </div>
 
-<!-- ============ SECTION: SURGE ============ -->
+<!-- ============ SURGE ============ -->
 <section id="surge">
 <div class="container">
 <div class="section-eyebrow">Surge · กระแสกระชาก</div>
-<h2 class="section-title">ทำไมเครื่องตอนเปิด · <em>กินไฟเยอะกว่าตอนใช้</em></h2>
+<h2 class="section-title">เครื่องตอนเปิด · <em>กินไฟเยอะกว่าตอนใช้</em></h2>
 <p class="section-lead">
-มอเตอร์ทุกตัวตอนเริ่มสตาร์ทกินไฟ 2-7 เท่าของพิกัดปกติ · เปรียบเหมือนปั๊มน้ำตอนเริ่มเดินเครื่อง ต้องใช้แรงเยอะกว่าตอนหมุนแล้ว · ลองเลือกเครื่องดูตัวเลขจริง
+มอเตอร์ตอนสตาร์ทกินไฟ 2-7 เท่าของพิกัด · ลองเลือกเครื่องดูตัวเลขจริง
 </p>
 
 <div class="sim-frame">
@@ -1279,12 +1249,12 @@ footer .mark {
 
 <div class="surge-stat-row">
 <div class="surge-stat">
-<div class="surge-stat-lbl">พิกัดปกติ · running</div>
-<div class="surge-stat-val" id="ssRun" style="color:#4A7C3F">1,200 W</div>
+<div class="surge-stat-lbl">พิกัดปกติ</div>
+<div class="surge-stat-val" id="ssRun" style="color:#4A7C3F">1,200W</div>
 </div>
 <div class="surge-stat">
-<div class="surge-stat-lbl">surge ตอนสตาร์ท</div>
-<div class="surge-stat-val" id="ssSurge" style="color:#C84A2C">3,600 W</div>
+<div class="surge-stat-lbl">surge สูงสุด</div>
+<div class="surge-stat-val" id="ssSurge" style="color:#C84A2C">3,600W</div>
 </div>
 <div class="surge-stat">
 <div class="surge-stat-lbl">เท่าของพิกัด</div>
@@ -1293,23 +1263,23 @@ footer .mark {
 </div>
 
 <div class="sim-stage">
-<svg class="sim-svg" viewBox="0 0 680 240">
-<line x1="60" y1="40" x2="60" y2="200" stroke="#8A8079" stroke-width="0.5"/>
-<line x1="60" y1="200" x2="640" y2="200" stroke="#8A8079" stroke-width="0.5"/>
-<text x="55" y="46" text-anchor="end" font-size="11" fill="#8A8079">สูง</text>
-<text x="55" y="206" text-anchor="end" font-size="11" fill="#8A8079">0</text>
-<text x="60" y="220" text-anchor="middle" font-size="11" fill="#8A8079">0s</text>
-<text x="200" y="220" text-anchor="middle" font-size="11" fill="#8A8079">1s</text>
-<text x="400" y="220" text-anchor="middle" font-size="11" fill="#8A8079">5s</text>
-<text x="600" y="220" text-anchor="middle" font-size="11" fill="#8A8079">10s</text>
+<svg class="sim-svg" viewBox="0 0 400 220">
+<line x1="40" y1="30" x2="40" y2="180" stroke="#8A8079" stroke-width="0.5"/>
+<line x1="40" y1="180" x2="380" y2="180" stroke="#8A8079" stroke-width="0.5"/>
+<text x="36" y="36" text-anchor="end" font-size="10" fill="#8A8079">สูง</text>
+<text x="36" y="184" text-anchor="end" font-size="10" fill="#8A8079">0</text>
+<text x="40" y="200" text-anchor="middle" font-size="10" fill="#8A8079">0s</text>
+<text x="125" y="200" text-anchor="middle" font-size="10" fill="#8A8079">1s</text>
+<text x="245" y="200" text-anchor="middle" font-size="10" fill="#8A8079">5s</text>
+<text x="370" y="200" text-anchor="middle" font-size="10" fill="#8A8079">10s</text>
 
-<line id="surgeRunLine" x1="60" y1="160" x2="640" y2="160" stroke="#4A7C3F" stroke-width="0.5" stroke-dasharray="3 3"/>
-<text id="surgeRunLbl" x="635" y="156" text-anchor="end" font-size="11" fill="#4A7C3F">running level</text>
-<line id="surgePeakLine" x1="60" y1="60" x2="640" y2="60" stroke="#C84A2C" stroke-width="0.5" stroke-dasharray="3 3"/>
-<text id="surgePeakLbl" x="635" y="56" text-anchor="end" font-size="11" fill="#C84A2C">surge peak</text>
+<line id="surgeRunLine" x1="40" y1="140" x2="380" y2="140" stroke="#4A7C3F" stroke-width="0.5" stroke-dasharray="3 3"/>
+<text id="surgeRunLbl" x="375" y="136" text-anchor="end" font-size="10" fill="#4A7C3F">running</text>
+<line id="surgePeakLine" x1="40" y1="50" x2="380" y2="50" stroke="#C84A2C" stroke-width="0.5" stroke-dasharray="3 3"/>
+<text id="surgePeakLbl" x="375" y="46" text-anchor="end" font-size="10" fill="#C84A2C">surge</text>
 
-<path id="surgeArea" d="M 60 200 L 80 60 L 120 60 L 200 160 L 640 160 L 640 200 Z" fill="#F9E5D0" opacity="0.6"/>
-<path id="surgeCurve" d="M 60 200 L 80 60 L 120 60 L 200 160 L 640 160" fill="none" stroke="#B85A1A" stroke-width="2"/>
+<path id="surgeArea" d="M 40 180 L 55 50 L 90 50 L 130 140 L 380 140 L 380 180 Z" fill="#F9E5D0" opacity="0.6"/>
+<path id="surgeCurve" d="M 40 180 L 55 50 L 90 50 L 130 140 L 380 140" fill="none" stroke="#B85A1A" stroke-width="2"/>
 </svg>
 </div>
 
@@ -1318,13 +1288,13 @@ footer .mark {
 </div>
 </section>
 
-<!-- ============ SECTION: SIZES ============ -->
+<!-- ============ SIZES ============ -->
 <section id="sizes">
 <div class="container">
 <div class="section-eyebrow">เลือกขนาด Inverter</div>
-<h2 class="section-title">5 · 10 · 15 · 20 kW · <em>เลือกขนาดให้เหมาะ</em>กับบ้านหรือธุรกิจ</h2>
+<h2 class="section-title">5 · 10 · 15 · 20 kW · <em>เลือกให้เหมาะ</em></h2>
 <p class="section-lead">
-แต่ละขนาดเหมาะกับบ้านและธุรกิจที่ต่างกัน · คลิกเลือกดูเครื่องใช้ที่เปิดได้พร้อมกันสบายๆ และเครื่องที่ต้องระวังว่าจะ overload
+แต่ละขนาดเหมาะกับบ้านและธุรกิจที่ต่างกัน · คลิกดูว่าเปิดเครื่องอะไรได้บ้าง
 </p>
 
 <div class="size-row">
@@ -1335,17 +1305,19 @@ footer .mark {
 </div>
 
 <div class="size-hero">
-<div>
-<div id="sizeSubtitle" style="font-family:'JetBrains Mono', monospace; font-size:11px; letter-spacing:0.15em; text-transform:uppercase; color:var(--ink-faint); margin-bottom:8px;">บ้านพักอาศัย</div>
-<div class="size-target" id="sizeTitle">บ้านพักอาศัยขนาด<em>เล็ก-กลาง</em></div>
-<div style="color:var(--ink-soft); font-size:14px; line-height:1.7;" id="sizeDesc"></div>
+<svg id="sizeScene" class="size-scene-mobile" viewBox="0 0 400 280"></svg>
+
+<div class="size-eyebrow" id="sizeSubtitle">บ้านพักอาศัย</div>
+<div class="size-target-h" id="sizeTitle">บ้านพักอาศัยขนาด<em>เล็ก-กลาง</em></div>
+<div class="size-desc" id="sizeDesc"></div>
+
 <div class="size-stats">
 <div class="size-stat">
 <div class="size-stat-lbl">โหลดต่อเนื่อง</div>
 <div class="size-stat-val" id="sizeLoad" style="color:#4A7C3F">~ 4 kW</div>
 </div>
 <div class="size-stat">
-<div class="size-stat-lbl">รับ surge</div>
+<div class="size-stat-lbl">surge</div>
 <div class="size-stat-val" id="sizeSurge" style="color:#B85A1A">~ 10 kW</div>
 </div>
 <div class="size-stat">
@@ -1353,13 +1325,9 @@ footer .mark {
 <div class="size-stat-val" id="sizePanel">5-7 kWp</div>
 </div>
 <div class="size-stat">
-<div class="size-stat-lbl">โหลด peak</div>
+<div class="size-stat-lbl">peak</div>
 <div class="size-stat-val" id="sizePeak">3-4 kW</div>
 </div>
-</div>
-</div>
-<div>
-<svg id="sizeScene" viewBox="0 0 400 280" style="width:100%; max-width:400px; margin:0 auto; display:block;"></svg>
 </div>
 </div>
 
@@ -1369,10 +1337,10 @@ footer .mark {
 <div class="subsection-h">เหมาะกับ</div>
 <div class="target-pills" id="sizeTargets" style="margin-bottom:24px"></div>
 
-<div class="subsection-h">เปิดได้พร้อมกันสบายๆ</div>
+<div class="subsection-h">เปิดได้พร้อมกัน</div>
 <div class="app-grid" id="sizeGood" style="margin-bottom:24px"></div>
 
-<div class="subsection-h" style="color:var(--warn)">ระวัง · เกินกำลัง</div>
+<div class="subsection-h warn">ระวัง · เกินกำลัง</div>
 <div class="app-grid" id="sizeBad" style="margin-bottom:24px"></div>
 
 <div class="sim-desc" style="border-left-color:var(--water-deep); background:var(--water-soft);">
@@ -1382,127 +1350,141 @@ footer .mark {
 </div>
 </section>
 
-<!-- ============ SECTION: COMPARISON TABLE ============ -->
+<!-- ============ COMPARE TABLE ============ -->
 <section style="padding-top:0">
 <div class="container">
-<div class="section-eyebrow">เปรียบเทียบทั้งหมด</div>
-<h2 class="section-title">ภาพรวม <em>4 ขนาด</em> ในตารางเดียว</h2>
+<div class="section-eyebrow">เปรียบเทียบ</div>
+<h2 class="section-title">ภาพรวม <em>4 ขนาด</em></h2>
 
-<div class="compare-wrap">
-<div class="compare-table">
-<div class="compare-cell head">หัวข้อ</div>
-<div class="compare-cell head"><div class="compare-cell head-num">5</div><div style="font-size:12px;color:var(--ink-faint)">kW</div></div>
-<div class="compare-cell head"><div class="compare-cell head-num">10</div><div style="font-size:12px;color:var(--ink-faint)">kW</div></div>
-<div class="compare-cell head"><div class="compare-cell head-num">15</div><div style="font-size:12px;color:var(--ink-faint)">kW</div></div>
-<div class="compare-cell head"><div class="compare-cell head-num">20</div><div style="font-size:12px;color:var(--ink-faint)">kW</div></div>
-
-<div class="compare-cell label">สถานที่</div>
-<div class="compare-cell">บ้านเล็ก คอนโด</div>
-<div class="compare-cell">บ้านกลาง SME เล็ก</div>
-<div class="compare-cell">บ้านหรู ภัตตาคาร</div>
-<div class="compare-cell">โรงงาน โรงแรม</div>
-
-<div class="compare-cell label">พื้นที่</div>
-<div class="compare-cell">80-150 ตร.ม.</div>
-<div class="compare-cell">150-300 ตร.ม.</div>
-<div class="compare-cell">300-500 ตร.ม.</div>
-<div class="compare-cell">500+ ตร.ม.</div>
-
-<div class="compare-cell label">แอร์</div>
-<div class="compare-cell">1-2 ตัว · 12k BTU</div>
-<div class="compare-cell">3-4 ตัว · 12-18k</div>
-<div class="compare-cell">5-6 ตัว · 18-24k</div>
-<div class="compare-cell">8-10 ตัว · ขนาดต่างๆ</div>
-
-<div class="compare-cell label">ครัว</div>
-<div class="compare-cell">ตู้เย็น หม้อหุงข้าว</div>
-<div class="compare-cell">+ เตาแม่เหล็ก</div>
-<div class="compare-cell">ครัวเต็มรูปแบบ</div>
-<div class="compare-cell">ครัวเชิงพาณิชย์</div>
-
-<div class="compare-cell label">น้ำอุ่น</div>
-<div class="compare-cell" style="color:var(--warn);font-size:12px">ใช้แทนแอร์ได้</div>
-<div class="compare-cell">1 จุด</div>
-<div class="compare-cell">2-3 จุด</div>
-<div class="compare-cell">หลายจุด</div>
-
-<div class="compare-cell label">EV Charger</div>
-<div class="compare-cell" style="color:var(--warn);font-size:12px">ไม่แนะนำ</div>
-<div class="compare-cell">7 kW (กลางคืน)</div>
-<div class="compare-cell">7-11 kW</div>
-<div class="compare-cell">11+ kW</div>
-
-<div class="compare-cell label">ปั๊มน้ำ</div>
-<div class="compare-cell">1/2 HP</div>
-<div class="compare-cell">1 HP</div>
-<div class="compare-cell">2 HP</div>
-<div class="compare-cell">3-5 HP</div>
-
-<div class="compare-cell label">โหลด peak</div>
-<div class="compare-cell">~ 4 kW</div>
-<div class="compare-cell">~ 8 kW</div>
-<div class="compare-cell">~ 12 kW</div>
-<div class="compare-cell">~ 16 kW</div>
-
-<div class="compare-cell label">แผงโซล่า</div>
-<div class="compare-cell">5-7 kWp</div>
-<div class="compare-cell">10-13 kWp</div>
-<div class="compare-cell">15-20 kWp</div>
-<div class="compare-cell">20-26 kWp</div>
-</div>
+<div class="compare-mobile">
+<div class="compare-mobile-tabs">
+<button class="compare-mobile-tab active" data-cmp="5">
+<div class="compare-mobile-tab-num">5</div>
+<div class="compare-mobile-tab-unit">kW</div>
+</button>
+<button class="compare-mobile-tab" data-cmp="10">
+<div class="compare-mobile-tab-num">10</div>
+<div class="compare-mobile-tab-unit">kW</div>
+</button>
+<button class="compare-mobile-tab" data-cmp="15">
+<div class="compare-mobile-tab-num">15</div>
+<div class="compare-mobile-tab-unit">kW</div>
+</button>
+<button class="compare-mobile-tab" data-cmp="20">
+<div class="compare-mobile-tab-num">20</div>
+<div class="compare-mobile-tab-unit">kW</div>
+</button>
 </div>
 
-<div class="sim-desc" style="margin-top:24px">
+<div id="compareContent"></div>
+</div>
+
+<div class="sim-desc" style="margin-top:20px">
 <div class="sim-desc-title">เคล็ดลับการเลือก</div>
 <div class="sim-desc-body">
-ดูที่โหลด peak ของบ้าน/ธุรกิจ แล้วเลือก Inverter ให้พิกัดต่อเนื่องสูงกว่า peak ประมาณ 20-30% เพื่อรองรับ Surge ตอนสตาร์ทเครื่อง · ถ้าจะเพิ่มเครื่องในอนาคต ให้เผื่อขนาดใหญ่ขึ้นอีก 1 ระดับ · มอเตอร์ใหญ่ (ปั๊ม 2HP+, แอร์ 36000 BTU+) ต้องคำนวณ Surge เป็น 5-7 เท่าเสมอ
+ดูที่โหลด peak ของบ้าน/ธุรกิจ เลือก Inverter ให้พิกัดต่อเนื่องสูงกว่า peak ประมาณ 20-30% เพื่อรองรับ Surge · มอเตอร์ใหญ่ต้องคำนวณ Surge เป็น 5-7 เท่าเสมอ
 </div>
 </div>
 </div>
 </section>
 
 <footer>
-<div class="mark">— เพราะไฟฟ้าไม่ได้ยากเลย ถ้าเข้าใจมันเหมือนน้ำ —</div>
-<div>คู่มือพื้นฐานสำหรับคนอยากติด Solar Cell · ใช้การเปรียบเทียบกับระบบน้ำ</div>
+<div class="mark">— เพราะไฟฟ้าไม่ได้ยากเลย<br>ถ้าเข้าใจมันเหมือนน้ำ —</div>
+<div>คู่มือพื้นฐานสำหรับคนอยากติด Solar Cell</div>
 </footer>
 
+<!-- ============ BOTTOM NAV ============ -->
+<nav class="bottom-nav" id="bottomNav">
+<div class="bottom-nav-inner">
+<button class="nav-item active" data-target="top">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 12 L12 4 L21 12 M5 10 V20 H19 V10" stroke-linecap="round" stroke-linejoin="round"/></svg>
+<span>หน้าหลัก</span>
+</button>
+<button class="nav-item" data-target="analogy">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M8 6 L4 12 L8 18 M16 6 L20 12 L16 18" stroke-linecap="round" stroke-linejoin="round"/></svg>
+<span>เปรียบเทียบ</span>
+</button>
+<button class="nav-item" data-target="cases">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M12 7 V12 L15 14" stroke-linecap="round"/></svg>
+<span>สถานการณ์</span>
+</button>
+<button class="nav-item" data-target="surge">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 17 L7 13 L11 16 L17 8 L21 11" stroke-linecap="round" stroke-linejoin="round"/></svg>
+<span>Surge</span>
+</button>
+<button class="nav-item" data-target="sizes">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
+<span>ขนาด</span>
+</button>
+</div>
+</nav>
+
 <script>
+// === BOTTOM NAV ===
+document.querySelectorAll('.nav-item').forEach(item => {
+  item.addEventListener('click', () => {
+    const target = item.dataset.target;
+    const el = document.getElementById(target);
+    if (el) {
+      const offset = target === 'top' ? 0 : el.offsetTop - 20;
+      window.scrollTo({ top: offset, behavior: 'smooth' });
+    }
+  });
+});
+
+// Highlight nav as you scroll
+const sections = ['top', 'analogy', 'cases', 'surge', 'sizes'];
+const navItems = document.querySelectorAll('.nav-item');
+function updateNav() {
+  const scrollY = window.scrollY + 100;
+  let current = 'top';
+  for (const id of sections) {
+    const el = document.getElementById(id);
+    if (el && el.offsetTop <= scrollY) current = id;
+  }
+  navItems.forEach(item => {
+    item.classList.toggle('active', item.dataset.target === current);
+  });
+}
+window.addEventListener('scroll', updateNav, { passive: true });
+
+// === CASES ===
 const caseData = {
   A: {
-    title: 'A · กลางวันแดดแรง · On-Grid · ขายคืน',
-    body: 'ปั๊ม (แผง) ดันน้ำเต็มที่ · ส่งให้บ้านก่อน เหลือก็ส่งกลับเข้าระบบประปาขายคืน · ระบบ On-Grid ปกติ',
+    title: 'A · กลางวันแดดแรง · ขายคืน',
+    body: 'ปั๊มดันน้ำเต็มที่ · ส่งให้บ้านก่อน เหลือก็ส่งกลับเข้าระบบประปาขายคืน · ระบบ On-Grid ปกติ',
     pipes: { cp1:'#E8843D', cp2:'off', cp3:'off', cp4:'off', cp5:'off' },
-    extra: 'M390 140 L540 280|#E8843D',
+    extra: 'M240 110 L290 230|#E8843D',
     sun: true, gridX: false, batPct: 0, pumpStop: false
   },
   B: {
-    title: 'B · ไฟดับ · ไม่มีแบต · บ้านมืด',
+    title: 'B · ไฟดับ · ไม่มีแบต',
     body: 'ประปาเมนใหญ่ดับ ปั๊มต้องหยุดทำงาน (Anti-Islanding) เพื่อป้องกันช่างซ่อมโดนไฟ · ไม่มีแท็งก์เก็บไว้ บ้านจึงไม่มีน้ำใช้',
     pipes: { cp1:'off', cp2:'off', cp3:'off', cp4:'off', cp5:'off' },
     sun: true, gridX: true, batPct: 0, pumpStop: true
   },
   C: {
-    title: 'C · Hybrid · กลางวัน · ใช้+ชาร์จ+ขาย',
-    body: 'ปั๊มดันน้ำมาก · ส่งบ้านก่อน เติมแท็งก์ และเหลือก็ยังขายเข้าประปาได้ด้วย · ระบบ Hybrid ทำงานเต็มประสิทธิภาพ',
+    title: 'C · Hybrid · กลางวัน',
+    body: 'ปั๊มดันน้ำมาก · ส่งบ้านก่อน เติมแท็งก์ และเหลือก็ยังขายเข้าประปาได้ด้วย',
     pipes: { cp1:'#E8843D', cp2:'#E8843D', cp3:'off', cp4:'off', cp5:'off' },
-    extra: 'M390 140 L540 280|#E8843D',
+    extra: 'M240 110 L290 230|#E8843D',
     sun: true, gridX: false, batPct: 75, pumpStop: false
   },
   D: {
-    title: 'D · Hybrid · ไฟดับ · บ้านยังมีน้ำ',
-    body: 'ประปาดับ แต่มีปั๊มและแท็งก์ · ระบบตัดออกจากประปา (กันช่างซ่อมโดนไฟ) แล้วใช้ปั๊ม+แท็งก์เลี้ยงบ้านเอง · นี่คือข้อดีของระบบ Hybrid',
+    title: 'D · Hybrid · ไฟดับ',
+    body: 'ประปาดับ แต่มีปั๊มและแท็งก์ · ระบบตัดออกจากประปา แล้วใช้ปั๊ม+แท็งก์เลี้ยงบ้านเอง · ข้อดีของ Hybrid',
     pipes: { cp1:'#E8843D', cp2:'#E8843D', cp3:'off', cp4:'#4A7C3F', cp5:'off' },
     sun: true, gridX: true, batPct: 70, pumpStop: false
   },
   E: {
-    title: 'E · ไม่ปล่อยย้อน · จำกัดผลิต',
-    body: 'แท็งก์เต็มแล้ว · บ้านใช้น้อย · ปั๊มต้องลดความเร็ว (จำกัดผลิต) เพราะห้ามดันกลับเข้าประปา · ใช้ในกรณีไม่ได้สมัคร Net Metering',
+    title: 'E · ไม่ปล่อยย้อน',
+    body: 'แท็งก์เต็มแล้ว · บ้านใช้น้อย · ปั๊มต้องลดความเร็ว เพราะห้ามดันกลับเข้าประปา · ใช้ในกรณีไม่ได้สมัคร Net Metering',
     pipes: { cp1:'#E8843D', cp2:'off', cp3:'off', cp4:'off', cp5:'off' },
     sun: true, gridX: false, batPct: 100, pumpStop: false
   },
   F: {
-    title: 'F · กลางคืน · ใช้แบต+ดึงประปา',
-    body: 'ปั๊มหยุด (ไม่มีแสง) · ใช้น้ำจากแท็งก์เป็นหลัก · ถ้าน้ำหมดค่อยดึงจากประปา · นี่คือสาเหตุที่ต้องมีแบต',
+    title: 'F · กลางคืน · ใช้แบต',
+    body: 'ปั๊มหยุด (ไม่มีแสง) · ใช้น้ำจากแท็งก์ · ถ้าน้ำหมดค่อยดึงจากประปา · นี่คือสาเหตุที่ต้องมีแบต',
     pipes: { cp1:'off', cp2:'off', cp3:'off', cp4:'#4A7C3F', cp5:'#5C544D' },
     sun: false, gridX: false, batPct: 30, pumpStop: false
   }
@@ -1535,7 +1517,7 @@ function showCase(key) {
     extraPath.setAttribute('class','flow-pipe active');
     extraPath.setAttribute('d', d);
     extraPath.setAttribute('stroke', color);
-    extraPath.setAttribute('stroke-width', '4');
+    extraPath.setAttribute('stroke-width', '3');
     extraPath.setAttribute('marker-end','url(#arrEnd)');
     svg.appendChild(extraPath);
   }
@@ -1544,10 +1526,14 @@ function showCase(key) {
   document.getElementById('gridXmark').style.display = c.gridX ? 'block' : 'none';
   document.getElementById('caseXmark').style.display = c.pumpStop ? 'block' : 'none';
   const h = c.batPct;
-  const y = 240 + (100 - h);
+  const y = 200 + (80 - h * 0.8);
+  const heightVal = h * 0.8;
   document.getElementById('batLevel').setAttribute('y', y);
-  document.getElementById('batLevel').setAttribute('height', h);
+  document.getElementById('batLevel').setAttribute('height', heightVal);
   document.getElementById('batPct').textContent = 'SOC ' + h + '%';
+  // Auto-scroll selected tab into view
+  const activeTab = document.querySelector('#caseTabs .tab.active');
+  if (activeTab) activeTab.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
 }
 
 document.querySelectorAll('#caseTabs .tab').forEach(t => {
@@ -1597,12 +1583,12 @@ function updateHour(h) {
   document.getElementById('tmGrid').textContent = gV;
   document.getElementById('tmGridLbl').textContent = gL;
 
-  const x = 40 + (h / 23) * 600;
-  let yVal = 140;
+  const x = 30 + (h / 23) * 310;
+  let yVal = 120;
   if (h >= 6 && h <= 18) {
     const t = (h - 12) / 6;
     const sv = Math.max(0, 5 * Math.cos(t * Math.PI / 2) ** 2);
-    yVal = 140 - (sv / 5) * 110;
+    yVal = 120 - (sv / 5) * 95;
   }
   document.getElementById('tlCursor').setAttribute('x1', x);
   document.getElementById('tlCursor').setAttribute('x2', x);
@@ -1610,13 +1596,13 @@ function updateHour(h) {
   document.getElementById('tlDot').setAttribute('cy', yVal);
 
   let story = '';
-  if (h < 6) story = 'กลางคืนลึก · ปั๊มหยุดสนิท · ใช้น้ำจากแท็งก์เป็นหลัก ถ้าหมดค่อยดึงประปา';
-  else if (h < 9) story = 'รุ่งอรุณ · แดดเริ่มมา ปั๊มเริ่มดันน้ำ พอใช้ในบ้านและเริ่มเติมแท็งก์';
-  else if (h < 11) story = 'ช่วงสาย · แดดแรงขึ้น น้ำเข้าแท็งก์เร็ว · ระบบ Hybrid ทำงานเต็มที่';
-  else if (h <= 14) story = 'เที่ยงวัน · ปั๊มดันสุดกำลัง บ้านใช้พอ แท็งก์เกือบเต็ม เหลือก็ขายคืน';
-  else if (h < 17) story = 'ช่วงบ่าย · แดดเริ่มอ่อน แต่แท็งก์เต็มแล้ว · พลังงานเก็บไว้พร้อมใช้';
+  if (h < 6) story = 'กลางคืนลึก · ปั๊มหยุดสนิท · ใช้น้ำจากแท็งก์ ถ้าหมดค่อยดึงประปา';
+  else if (h < 9) story = 'รุ่งอรุณ · แดดเริ่มมา ปั๊มเริ่มดันน้ำ พอใช้และเริ่มเติมแท็งก์';
+  else if (h < 11) story = 'ช่วงสาย · แดดแรงขึ้น น้ำเข้าแท็งก์เร็ว · ระบบทำงานเต็มที่';
+  else if (h <= 14) story = 'เที่ยงวัน · ปั๊มดันสุดกำลัง แท็งก์เกือบเต็ม เหลือก็ขายคืน';
+  else if (h < 17) story = 'ช่วงบ่าย · แดดเริ่มอ่อน แต่แท็งก์เต็มแล้ว · พลังงานพร้อมใช้';
   else if (h < 19) story = 'พระอาทิตย์ตก · แดดอ่อนมาก เริ่มใช้แท็งก์เสริม';
-  else if (h < 22) story = 'ค่ำ · ไม่มีแสงแล้ว ใช้น้ำจากแท็งก์ล้วนๆ · นี่คือเวลาที่แบตได้ทำงาน';
+  else if (h < 22) story = 'ค่ำ · ไม่มีแสงแล้ว ใช้น้ำจากแท็งก์ · เวลาที่แบตได้ทำงาน';
   else story = 'ดึก · แท็งก์ลดลงเรื่อยๆ · ถ้าหมดต้องดึงจากประปา';
   document.getElementById('tlStory').textContent = story;
 }
@@ -1625,23 +1611,23 @@ updateHour(12);
 
 // === SURGE ===
 const surgeApps = {
-  ac: { run:1200, surge:3600, ratio:3.0, dur:0.5, story:'แอร์มีคอมเพรสเซอร์ที่อัดน้ำยา · ตอนเริ่มต้องเอาชนะแรงดันในระบบ · Surge สูงถึง 3 เท่า · นี่คือสาเหตุที่บ้านที่เปิดแอร์หลายตัวพร้อมกันแล้วเบรกเกอร์ตก' },
-  fridge: { run:150, surge:600, ratio:4.0, dur:0.3, story:'ตู้เย็นมีคอมเพรสเซอร์เหมือนแอร์ · Surge ประมาณ 4 เท่า แต่กำลังพิกัดต่ำกว่าจึงกระทบไม่มาก · ตู้เย็นจะ on/off ตลอดวัน เลยเกิด Surge บ่อย' },
-  pump: { run:750, surge:5250, ratio:7.0, dur:1.0, story:'ปั๊มน้ำมี Surge สูงสุด 6-7 เท่า · เพราะใบพัดต้องดันน้ำที่นิ่งให้เคลื่อน · ถ้าใช้ Inverter พิกัดต่ำ ปั๊มน้ำเป็นตัวการที่ทำให้ตัดบ่อยที่สุด' },
-  washer: { run:500, surge:1500, ratio:3.0, dur:2.0, story:'เครื่องซักผ้ามีมอเตอร์หมุนถัง · Surge ประมาณ 3 เท่า แต่ถ้าโหมดปั่นแห้ง (Spin) จะ Surge อีกครั้ง · เลือกใช้รุ่น Inverter จะ Surge ต่ำกว่า' },
-  iron: { run:1500, surge:1500, ratio:1.0, dur:0, story:'เตารีดเป็นโหลดความร้อน (Resistive Load) ไม่มีมอเตอร์ · กินไฟเท่าพิกัดทันที · ไม่มี Surge · เครื่องประเภทนี้คำนวณง่าย' },
-  led: { run:10, surge:30, ratio:3.0, dur:0.05, story:'LED มี Surge เพราะตัวเก็บประจุในวงจรเริ่มชาร์จ · แต่ระยะสั้นมาก (50ms) และกำลังต่ำ จึงไม่กระทบกับ Inverter' }
+  ac: { run:1200, surge:3600, ratio:3.0, dur:0.5, name:'แอร์ 12000 BTU', story:'แอร์มีคอมเพรสเซอร์ที่อัดน้ำยา · ตอนเริ่มต้องเอาชนะแรงดันในระบบ · Surge สูงถึง 3 เท่า · บ้านที่เปิดแอร์หลายตัวพร้อมกันแล้วเบรกเกอร์ตกเพราะเรื่องนี้' },
+  fridge: { run:150, surge:600, ratio:4.0, dur:0.3, name:'ตู้เย็น', story:'ตู้เย็นมีคอมเพรสเซอร์เหมือนแอร์ · Surge 4 เท่าแต่กำลังพิกัดต่ำกว่า · ตู้เย็น on/off ตลอดวัน เลยเกิด Surge บ่อย' },
+  pump: { run:750, surge:5250, ratio:7.0, dur:1.0, name:'ปั๊มน้ำ 1HP', story:'ปั๊มน้ำมี Surge 6-7 เท่า · ใบพัดต้องดันน้ำที่นิ่งให้เคลื่อน · ถ้าใช้ Inverter พิกัดต่ำ ปั๊มน้ำเป็นตัวการที่ทำให้ตัดบ่อยที่สุด' },
+  washer: { run:500, surge:1500, ratio:3.0, dur:2.0, name:'เครื่องซักผ้า', story:'มอเตอร์หมุนถัง · Surge 3 เท่า · โหมดปั่นแห้งจะ Surge อีกครั้ง · รุ่น Inverter จะ Surge ต่ำกว่า' },
+  iron: { run:1500, surge:1500, ratio:1.0, dur:0, name:'เตารีด', story:'เตารีดเป็นโหลดความร้อน (Resistive Load) ไม่มีมอเตอร์ · กินไฟเท่าพิกัดทันที · ไม่มี Surge' },
+  led: { run:10, surge:30, ratio:3.0, dur:0.05, name:'หลอด LED', story:'LED มี Surge เพราะตัวเก็บประจุชาร์จ · แต่ระยะสั้นมาก (50ms) และกำลังต่ำ จึงไม่กระทบ Inverter' }
 };
 
 function setSurge(key) {
   document.querySelectorAll('#surgeControls .surge-btn').forEach(b => b.classList.toggle('active', b.dataset.app === key));
   const a = surgeApps[key];
-  document.getElementById('ssRun').textContent = a.run.toLocaleString() + ' W';
-  document.getElementById('ssSurge').textContent = a.surge.toLocaleString() + ' W';
+  document.getElementById('ssRun').textContent = a.run.toLocaleString() + 'W';
+  document.getElementById('ssSurge').textContent = a.surge.toLocaleString() + 'W';
   document.getElementById('ssRatio').textContent = a.ratio.toFixed(1) + '×';
   const maxScale = Math.max(a.surge, 1000);
-  const yRun = 200 - (a.run / maxScale) * 140;
-  const yPeak = 200 - (a.surge / maxScale) * 140;
+  const yRun = 180 - (a.run / maxScale) * 130;
+  const yPeak = 180 - (a.surge / maxScale) * 130;
   document.getElementById('surgeRunLine').setAttribute('y1', yRun);
   document.getElementById('surgeRunLine').setAttribute('y2', yRun);
   document.getElementById('surgeRunLbl').setAttribute('y', yRun - 4);
@@ -1650,14 +1636,14 @@ function setSurge(key) {
   document.getElementById('surgePeakLbl').setAttribute('y', yPeak - 4);
   let pathD;
   if (a.ratio === 1.0) {
-    pathD = 'M 60 200 L 70 ' + yRun + ' L 640 ' + yRun;
+    pathD = 'M 40 180 L 50 ' + yRun + ' L 380 ' + yRun;
   } else {
-    const peakWidth = 40 + a.dur * 30;
-    pathD = 'M 60 200 L 75 ' + yPeak + ' L ' + (75 + peakWidth) + ' ' + yPeak + ' Q ' + (75 + peakWidth + 30) + ' ' + yRun + ' ' + (75 + peakWidth + 80) + ' ' + yRun + ' L 640 ' + yRun;
+    const peakWidth = 25 + a.dur * 18;
+    pathD = 'M 40 180 L 53 ' + yPeak + ' L ' + (53 + peakWidth) + ' ' + yPeak + ' Q ' + (53 + peakWidth + 18) + ' ' + yRun + ' ' + (53 + peakWidth + 50) + ' ' + yRun + ' L 380 ' + yRun;
   }
   document.getElementById('surgeCurve').setAttribute('d', pathD);
-  document.getElementById('surgeArea').setAttribute('d', pathD + ' L 640 200 Z');
-  document.getElementById('surgeDesc').innerHTML = '<div class="sim-desc-title">' + key.toUpperCase() + '</div><div class="sim-desc-body">' + a.story + '</div>';
+  document.getElementById('surgeArea').setAttribute('d', pathD + ' L 380 180 Z');
+  document.getElementById('surgeDesc').innerHTML = '<div class="sim-desc-title">' + a.name + '</div><div class="sim-desc-body">' + a.story + '</div>';
 }
 document.querySelectorAll('#surgeControls .surge-btn').forEach(b => b.addEventListener('click', () => setSurge(b.dataset.app)));
 setSurge('ac');
@@ -1667,7 +1653,7 @@ const sizeData = {
   5: {
     sub: 'บ้านพักอาศัย · 80-150 ตร.ม.',
     title: 'บ้านพักอาศัยขนาด<em>เล็ก-กลาง</em>',
-    desc: 'บ้าน 1-2 ชั้น · ครอบครัว 3-4 คน · เปิดแอร์ 1-2 ห้องพร้อมเครื่องใช้ไฟฟ้าทั่วไป',
+    desc: 'บ้าน 1-2 ชั้น · ครอบครัว 3-4 คน · เปิดแอร์ 1-2 ห้องพร้อมเครื่องใช้ทั่วไป',
     load:'~ 4 kW', surge:'~ 10 kW', panel:'5-7 kWp', peak:'3-4 kW',
     bars: [
       { lbl: 'แอร์ 12000', val: 1200, max: 4000, color: '#2D5A8C' },
@@ -1675,7 +1661,7 @@ const sizeData = {
       { lbl: 'ทีวี + ไฟ', val: 250, max: 4000, color: '#E8843D' },
       { lbl: 'พัดลม + อื่นๆ', val: 400, max: 4000, color: '#8A8079' }
     ],
-    targets: ['บ้านเดี่ยว 80-150 ตร.ม.', 'ทาวน์เฮาส์', 'คอนโด 1-2 ห้องนอน', 'ร้านกาแฟเล็ก', 'โฮมออฟฟิศ'],
+    targets: ['บ้านเดี่ยว 80-150', 'ทาวน์เฮาส์', 'คอนโด 1-2 ห้องนอน', 'ร้านกาแฟเล็ก', 'โฮมออฟฟิศ'],
     good: [
       { i: 'ac', n: 'แอร์ 12000 BTU', w: '× 1-2 ตัว' },
       { i: 'fridge', n: 'ตู้เย็น', w: '150 W' },
@@ -1692,7 +1678,7 @@ const sizeData = {
     story: 'เหมาะสำหรับครอบครัวเล็ก-กลาง · เปิดแอร์ 2 ห้องพร้อมเครื่องใช้ทั่วไปได้สบาย · แต่ห้ามใช้เครื่องทำน้ำอุ่นพร้อมแอร์ จะ overload ทันที · ปั๊มน้ำตอนสตาร์ทอาจทำให้ Inverter เตือน ถ้าเปิดพร้อมแอร์'
   },
   10: {
-    sub: 'บ้านขนาดกลาง / ธุรกิจขนาดเล็ก',
+    sub: 'บ้านขนาดกลาง / SME เล็ก',
     title: 'บ้านขนาดกลาง · <em>ร้านอาหาร SME</em>',
     desc: 'บ้าน 2-3 ชั้น · 4-6 คน · เปิดแอร์ 3-4 ห้อง พร้อมเครื่องใช้ขนาดใหญ่',
     load:'~ 8 kW', surge:'~ 20 kW', panel:'10-13 kWp', peak:'6-8 kW',
@@ -1702,7 +1688,7 @@ const sizeData = {
       { lbl: 'ตู้เย็น × 2', val: 400, max: 8000, color: '#4A7C3F' },
       { lbl: 'อื่นๆ', val: 1200, max: 8000, color: '#8A8079' }
     ],
-    targets: ['บ้าน 150-300 ตร.ม.', 'ร้านอาหาร 30-50 ที่นั่ง', 'ร้านกาแฟขนาดกลาง', 'คลินิกเล็ก', 'สำนักงาน 5-10 คน'],
+    targets: ['บ้าน 150-300 ตร.ม.', 'ร้านอาหาร 30-50 ที่นั่ง', 'ร้านกาแฟกลาง', 'คลินิกเล็ก', 'สำนักงาน 5-10 คน'],
     good: [
       { i: 'ac', n: 'แอร์ 12000-18000', w: '× 3-4 ตัว' },
       { i: 'ac', n: 'แอร์ 24000 BTU', w: '× 1-2 ตัว' },
@@ -1712,11 +1698,11 @@ const sizeData = {
       { i: 'coffee', n: 'เครื่องชงกาแฟ', w: '1,500 W' }
     ],
     bad: [
-      { i: 'ev', n: 'EV Charger 7kW', w: 'ต้องลดโหลดอื่น' },
+      { i: 'ev', n: 'EV Charger 7kW', w: 'ต้องลดโหลด' },
       { i: 'ac', n: 'แอร์ 36000 BTU', w: '3,600 W' },
       { i: 'oven', n: 'เตาอบเชิงพาณิชย์', w: '4,000+ W' }
     ],
-    story: 'เหมาะกับบ้าน 2 ชั้นที่มีคนอยู่ 5-6 คน · เปิดแอร์พร้อมกัน 3 ห้อง + ใช้น้ำอุ่นได้ · ร้านอาหาร 30 ที่นั่งใช้แอร์ 2 ตัว + ตู้แช่ + เครื่องชงกาแฟพอดี · ถ้ามี EV ต้องชาร์จกลางคืนตอนแอร์น้อย'
+    story: 'เหมาะกับบ้าน 2 ชั้นที่มีคน 5-6 คน · เปิดแอร์พร้อมกัน 3 ห้อง + ใช้น้ำอุ่นได้ · ร้านอาหาร 30 ที่นั่งใช้แอร์ 2 ตัว + ตู้แช่ + เครื่องชงกาแฟพอดี · ถ้ามี EV ต้องชาร์จกลางคืนตอนแอร์น้อย'
   },
   15: {
     sub: 'บ้านหรู / ธุรกิจขนาดกลาง',
@@ -1729,7 +1715,7 @@ const sizeData = {
       { lbl: 'ครัว/น้ำอุ่น', val: 1500, max: 12000, color: '#E8843D' },
       { lbl: 'อื่นๆ', val: 500, max: 12000, color: '#8A8079' }
     ],
-    targets: ['บ้านเดี่ยว 300-500 ตร.ม.', 'ภัตตาคาร 80+ ที่นั่ง', 'รีสอร์ท 5-10 ห้อง', 'คลินิกเฉพาะทาง', 'โรงงานเล็ก'],
+    targets: ['บ้านเดี่ยว 300-500', 'ภัตตาคาร 80+ ที่นั่ง', 'รีสอร์ท 5-10 ห้อง', 'คลินิกเฉพาะทาง', 'โรงงานเล็ก'],
     good: [
       { i: 'ac', n: 'แอร์ 18000-24000', w: '× 5-6 ตัว' },
       { i: 'ac', n: 'แอร์ 36000 BTU', w: '× 2 ตัว' },
@@ -1743,12 +1729,12 @@ const sizeData = {
       { i: 'cnc', n: 'CNC ขนาดใหญ่', w: '10,000+ W' },
       { i: 'motor', n: 'มอเตอร์ 5+ HP', w: 'Surge สูง' }
     ],
-    story: 'เหมาะกับบ้านหรูที่มีแอร์ทุกห้อง + ครัวจัดเต็ม + ที่ชาร์จรถ EV · ภัตตาคาร 80 ที่นั่งใช้แอร์ 4 ตัว + ครัวเชิงพาณิชย์ครบครันได้สบาย · รีสอร์ท 8 ห้องนอนใช้แอร์ทุกห้องได้ + ปั๊มน้ำขนาดใหญ่'
+    story: 'เหมาะกับบ้านหรูที่มีแอร์ทุกห้อง + ครัวจัดเต็ม + ที่ชาร์จรถ EV · ภัตตาคาร 80 ที่นั่งใช้แอร์ 4 ตัว + ครัวเชิงพาณิชย์ครบครันได้สบาย · รีสอร์ท 8 ห้องนอนใช้แอร์ทุกห้อง + ปั๊มน้ำขนาดใหญ่'
   },
   20: {
     sub: 'อาคารพาณิชย์ / โรงงาน',
     title: 'ธุรกิจ<em>ขนาดใหญ่</em> · โรงงาน',
-    desc: 'บ้านเชิงพาณิชย์ขนาดใหญ่ · โรงแรม · โรงงานผลิต · อาคารสำนักงาน',
+    desc: 'อาคารพาณิชย์ขนาดใหญ่ · โรงแรม · โรงงาน · อาคารสำนักงาน',
     load:'~ 16 kW', surge:'~ 40 kW', panel:'20-26 kWp', peak:'14-16 kW',
     bars: [
       { lbl: 'แอร์รวม', val: 9000, max: 16000, color: '#2D5A8C' },
@@ -1756,7 +1742,7 @@ const sizeData = {
       { lbl: 'EV/อุปกรณ์', val: 2500, max: 16000, color: '#C84A2C' },
       { lbl: 'อื่นๆ', val: 1000, max: 16000, color: '#8A8079' }
     ],
-    targets: ['อาคารพาณิชย์', 'โรงแรม 15-30 ห้อง', 'โรงงานผลิตขนาดเล็ก', 'อาคารสำนักงาน 30+ คน', 'ฟาร์มอัจฉริยะ', 'คลังสินค้าควบคุมอุณหภูมิ'],
+    targets: ['อาคารพาณิชย์', 'โรงแรม 15-30 ห้อง', 'โรงงานเล็ก', 'สำนักงาน 30+ คน', 'ฟาร์มอัจฉริยะ', 'คลังควบคุมอุณหภูมิ'],
     good: [
       { i: 'ac', n: 'แอร์รวม 8-10 ตัว', w: 'ขนาดต่างๆ' },
       { i: 'ac', n: 'แอร์ใหญ่ 60000', w: '6,000 W' },
@@ -1770,7 +1756,7 @@ const sizeData = {
       { i: 'motor', n: 'มอเตอร์ 10+ HP', w: 'Surge เกิน 40 kW' },
       { i: 'cnc', n: 'อุตสาหกรรมหนัก', w: 'ต้องระบบ 3 เฟส' }
     ],
-    story: 'เหมาะกับธุรกิจที่ต้องเปิด 24 ชั่วโมง · โรงแรม 20 ห้องใช้แอร์ทุกห้อง + ลิฟต์ + ปั๊มน้ำกลางได้ · โรงงานผลิตขนาดเล็กใช้มอเตอร์ + เครื่องอัด + แอร์โรงงาน · ฟาร์มเลี้ยงสัตว์ใช้พัดลมอุตสาหกรรม + ปั๊มน้ำ + ระบบควบคุมอุณหภูมิ'
+    story: 'เหมาะกับธุรกิจที่ต้องเปิด 24 ชั่วโมง · โรงแรม 20 ห้องใช้แอร์ทุกห้อง + ลิฟต์ + ปั๊มน้ำกลาง · โรงงานผลิตขนาดเล็กใช้มอเตอร์ + เครื่องอัด + แอร์โรงงาน · ฟาร์มเลี้ยงสัตว์ใช้พัดลมอุตสาหกรรม + ระบบควบคุมอุณหภูมิ'
   }
 };
 
@@ -1794,8 +1780,8 @@ const sizeIcons = {
 const scenes = {
   5: '<rect x="100" y="80" width="200" height="120" fill="none" stroke="#5C544D" stroke-width="0.5"/><polygon points="100,80 200,30 300,80" fill="none" stroke="#5C544D" stroke-width="0.5"/><rect x="120" y="130" width="40" height="70" fill="#D5CDC0" opacity="0.4" stroke="#5C544D" stroke-width="0.5"/><rect x="180" y="120" width="35" height="35" fill="#85B7EB" opacity="0.4" stroke="#1A3D63" stroke-width="0.5"/><rect x="235" y="120" width="35" height="35" fill="#85B7EB" opacity="0.4" stroke="#1A3D63" stroke-width="0.5"/><rect x="240" y="170" width="40" height="30" fill="#D5CDC0" opacity="0.4" stroke="#5C544D" stroke-width="0.5"/><g transform="translate(125, 35) skewX(-15)"><rect x="0" y="0" width="60" height="30" rx="2" fill="#1A3D63" opacity="0.7"/><line x1="20" y1="0" x2="20" y2="30" stroke="#5A8FBC" stroke-width="0.5"/><line x1="40" y1="0" x2="40" y2="30" stroke="#5A8FBC" stroke-width="0.5"/></g><circle cx="60" cy="60" r="20" fill="#F2A057" opacity="0.7" class="pulse-soft"/><circle cx="60" cy="60" r="14" fill="#FCDE5A"/><text x="200" y="240" text-anchor="middle" font-size="13" font-family="\'IBM Plex Serif\', serif" fill="#5C544D">บ้าน 80-150 ตร.ม.</text>',
   10: '<rect x="80" y="60" width="240" height="160" fill="none" stroke="#5C544D" stroke-width="0.5"/><polygon points="80,60 200,20 320,60" fill="none" stroke="#5C544D" stroke-width="0.5"/><line x1="80" y1="135" x2="320" y2="135" stroke="#5C544D" stroke-width="0.5"/><rect x="100" y="90" width="30" height="30" fill="#85B7EB" opacity="0.4" stroke="#1A3D63" stroke-width="0.5"/><rect x="140" y="90" width="30" height="30" fill="#85B7EB" opacity="0.4" stroke="#1A3D63" stroke-width="0.5"/><rect x="180" y="90" width="30" height="30" fill="#85B7EB" opacity="0.4" stroke="#1A3D63" stroke-width="0.5"/><rect x="220" y="90" width="30" height="30" fill="#85B7EB" opacity="0.4" stroke="#1A3D63" stroke-width="0.5"/><rect x="265" y="90" width="40" height="30" fill="#D5CDC0" opacity="0.4" stroke="#5C544D" stroke-width="0.5"/><rect x="100" y="155" width="55" height="55" fill="#D5CDC0" opacity="0.3" stroke="#5C544D" stroke-width="0.5"/><rect x="165" y="155" width="40" height="55" fill="#85B7EB" opacity="0.4" stroke="#1A3D63" stroke-width="0.5"/><rect x="215" y="155" width="40" height="55" fill="#85B7EB" opacity="0.4" stroke="#1A3D63" stroke-width="0.5"/><rect x="265" y="155" width="40" height="55" fill="#D5CDC0" opacity="0.3" stroke="#5C544D" stroke-width="0.5"/><g transform="translate(100, 25) skewX(-15)"><rect x="0" y="0" width="100" height="32" rx="2" fill="#1A3D63" opacity="0.7"/><line x1="25" y1="0" x2="25" y2="32" stroke="#5A8FBC" stroke-width="0.5"/><line x1="50" y1="0" x2="50" y2="32" stroke="#5A8FBC" stroke-width="0.5"/><line x1="75" y1="0" x2="75" y2="32" stroke="#5A8FBC" stroke-width="0.5"/></g><circle cx="50" cy="50" r="22" fill="#F2A057" opacity="0.7" class="pulse-soft"/><circle cx="50" cy="50" r="15" fill="#FCDE5A"/><text x="200" y="245" text-anchor="middle" font-size="13" font-family="\'IBM Plex Serif\', serif" fill="#5C544D">บ้าน 2 ชั้น 150-300 ตร.ม.</text>',
-  15: '<rect x="50" y="50" width="300" height="170" fill="none" stroke="#5C544D" stroke-width="0.5"/><polygon points="50,50 200,15 350,50" fill="none" stroke="#5C544D" stroke-width="0.5"/><line x1="50" y1="100" x2="350" y2="100" stroke="#5C544D" stroke-width="0.5"/><line x1="50" y1="150" x2="350" y2="150" stroke="#5C544D" stroke-width="0.5"/><g><rect x="65" y="65" width="22" height="22" fill="#85B7EB" opacity="0.5" stroke="#1A3D63" stroke-width="0.5"/><rect x="95" y="65" width="22" height="22" fill="#85B7EB" opacity="0.5" stroke="#1A3D63" stroke-width="0.5"/><rect x="125" y="65" width="22" height="22" fill="#85B7EB" opacity="0.5" stroke="#1A3D63" stroke-width="0.5"/><rect x="155" y="65" width="22" height="22" fill="#85B7EB" opacity="0.5" stroke="#1A3D63" stroke-width="0.5"/><rect x="185" y="65" width="22" height="22" fill="#85B7EB" opacity="0.5" stroke="#1A3D63" stroke-width="0.5"/><rect x="215" y="65" width="22" height="22" fill="#85B7EB" opacity="0.5" stroke="#1A3D63" stroke-width="0.5"/><rect x="245" y="65" width="22" height="22" fill="#D5CDC0" opacity="0.4" stroke="#5C544D" stroke-width="0.5"/><rect x="275" y="65" width="22" height="22" fill="#85B7EB" opacity="0.5" stroke="#1A3D63" stroke-width="0.5"/><rect x="305" y="65" width="22" height="22" fill="#85B7EB" opacity="0.5" stroke="#1A3D63" stroke-width="0.5"/></g><g><rect x="65" y="115" width="22" height="22" fill="#85B7EB" opacity="0.5" stroke="#1A3D63" stroke-width="0.5"/><rect x="95" y="115" width="40" height="22" fill="#D5CDC0" opacity="0.4" stroke="#5C544D" stroke-width="0.5"/><rect x="145" y="115" width="60" height="22" fill="#FAC775" opacity="0.4" stroke="#854F0B" stroke-width="0.5"/><rect x="215" y="115" width="40" height="22" fill="#D5CDC0" opacity="0.4" stroke="#5C544D" stroke-width="0.5"/><rect x="265" y="115" width="22" height="22" fill="#85B7EB" opacity="0.5" stroke="#1A3D63" stroke-width="0.5"/><rect x="295" y="115" width="40" height="22" fill="#A8C99B" opacity="0.5" stroke="#4A7C3F" stroke-width="0.5"/></g><rect x="100" y="165" width="120" height="40" fill="#D5CDC0" opacity="0.3" stroke="#5C544D" stroke-width="0.5"/><rect x="230" y="165" width="100" height="40" fill="#A8C99B" opacity="0.4" stroke="#4A7C3F" stroke-width="0.5"/><g transform="translate(70, 18) skewX(-15)"><rect x="0" y="0" width="160" height="22" rx="2" fill="#1A3D63" opacity="0.7"/><line x1="40" y1="0" x2="40" y2="22" stroke="#5A8FBC" stroke-width="0.5"/><line x1="80" y1="0" x2="80" y2="22" stroke="#5A8FBC" stroke-width="0.5"/><line x1="120" y1="0" x2="120" y2="22" stroke="#5A8FBC" stroke-width="0.5"/></g><circle cx="40" cy="40" r="24" fill="#F2A057" opacity="0.7" class="pulse-soft"/><circle cx="40" cy="40" r="17" fill="#FCDE5A"/><text x="200" y="245" text-anchor="middle" font-size="13" font-family="\'IBM Plex Serif\', serif" fill="#5C544D">บ้านหรู / ภัตตาคาร 300-500 ตร.ม.</text>',
-  20: '<rect x="20" y="40" width="360" height="180" fill="none" stroke="#5C544D" stroke-width="0.5"/><line x1="20" y1="80" x2="380" y2="80" stroke="#5C544D" stroke-width="0.5"/><line x1="20" y1="120" x2="380" y2="120" stroke="#5C544D" stroke-width="0.5"/><line x1="20" y1="160" x2="380" y2="160" stroke="#5C544D" stroke-width="0.5"/><g><rect x="32" y="50" width="18" height="18" fill="#85B7EB" opacity="0.5" stroke="#1A3D63" stroke-width="0.5"/><rect x="58" y="50" width="18" height="18" fill="#85B7EB" opacity="0.5" stroke="#1A3D63" stroke-width="0.5"/><rect x="84" y="50" width="18" height="18" fill="#85B7EB" opacity="0.5" stroke="#1A3D63" stroke-width="0.5"/><rect x="110" y="50" width="18" height="18" fill="#85B7EB" opacity="0.5" stroke="#1A3D63" stroke-width="0.5"/><rect x="136" y="50" width="18" height="18" fill="#85B7EB" opacity="0.5" stroke="#1A3D63" stroke-width="0.5"/><rect x="162" y="50" width="18" height="18" fill="#85B7EB" opacity="0.5" stroke="#1A3D63" stroke-width="0.5"/><rect x="188" y="50" width="18" height="18" fill="#D5CDC0" opacity="0.4" stroke="#5C544D" stroke-width="0.5"/><rect x="214" y="50" width="18" height="18" fill="#85B7EB" opacity="0.5" stroke="#1A3D63" stroke-width="0.5"/><rect x="240" y="50" width="18" height="18" fill="#85B7EB" opacity="0.5" stroke="#1A3D63" stroke-width="0.5"/><rect x="266" y="50" width="18" height="18" fill="#85B7EB" opacity="0.5" stroke="#1A3D63" stroke-width="0.5"/><rect x="292" y="50" width="18" height="18" fill="#85B7EB" opacity="0.5" stroke="#1A3D63" stroke-width="0.5"/><rect x="318" y="50" width="18" height="18" fill="#85B7EB" opacity="0.5" stroke="#1A3D63" stroke-width="0.5"/><rect x="344" y="50" width="18" height="18" fill="#D5CDC0" opacity="0.4" stroke="#5C544D" stroke-width="0.5"/></g><g><rect x="32" y="90" width="40" height="20" fill="#FAC775" opacity="0.5" stroke="#854F0B" stroke-width="0.5"/><rect x="80" y="90" width="40" height="20" fill="#FAC775" opacity="0.5" stroke="#854F0B" stroke-width="0.5"/><rect x="128" y="90" width="60" height="20" fill="#A8C99B" opacity="0.5" stroke="#4A7C3F" stroke-width="0.5"/><rect x="196" y="90" width="40" height="20" fill="#D5CDC0" opacity="0.4" stroke="#5C544D" stroke-width="0.5"/><rect x="244" y="90" width="40" height="20" fill="#A8C99B" opacity="0.5" stroke="#4A7C3F" stroke-width="0.5"/><rect x="292" y="90" width="60" height="20" fill="#D5CDC0" opacity="0.4" stroke="#5C544D" stroke-width="0.5"/></g><g><rect x="32" y="130" width="60" height="22" fill="#A8C99B" opacity="0.4" stroke="#4A7C3F" stroke-width="0.5"/><rect x="100" y="130" width="80" height="22" fill="#FAC775" opacity="0.4" stroke="#854F0B" stroke-width="0.5"/><rect x="188" y="130" width="80" height="22" fill="#D5CDC0" opacity="0.3" stroke="#5C544D" stroke-width="0.5"/><rect x="276" y="130" width="60" height="22" fill="#A8C99B" opacity="0.4" stroke="#4A7C3F" stroke-width="0.5"/><rect x="344" y="130" width="22" height="22" fill="#85B7EB" opacity="0.5" stroke="#1A3D63" stroke-width="0.5"/></g><rect x="60" y="170" width="100" height="40" fill="#D5CDC0" opacity="0.3" stroke="#5C544D" stroke-width="0.5"/><rect x="170" y="170" width="80" height="40" fill="#A8C99B" opacity="0.4" stroke="#4A7C3F" stroke-width="0.5"/><rect x="260" y="170" width="80" height="40" fill="#FAC775" opacity="0.4" stroke="#854F0B" stroke-width="0.5"/><g transform="translate(40, 12) skewX(-15)"><rect x="0" y="0" width="220" height="22" rx="2" fill="#1A3D63" opacity="0.7"/><line x1="40" y1="0" x2="40" y2="22" stroke="#5A8FBC" stroke-width="0.5"/><line x1="80" y1="0" x2="80" y2="22" stroke="#5A8FBC" stroke-width="0.5"/><line x1="120" y1="0" x2="120" y2="22" stroke="#5A8FBC" stroke-width="0.5"/><line x1="160" y1="0" x2="160" y2="22" stroke="#5A8FBC" stroke-width="0.5"/><line x1="200" y1="0" x2="200" y2="22" stroke="#5A8FBC" stroke-width="0.5"/></g><circle cx="30" cy="30" r="26" fill="#F2A057" opacity="0.7" class="pulse-soft"/><circle cx="30" cy="30" r="18" fill="#FCDE5A"/><text x="200" y="245" text-anchor="middle" font-size="13" font-family="\'IBM Plex Serif\', serif" fill="#5C544D">อาคารพาณิชย์ / โรงงาน / โรงแรม</text>'
+  15: '<rect x="50" y="50" width="300" height="170" fill="none" stroke="#5C544D" stroke-width="0.5"/><polygon points="50,50 200,15 350,50" fill="none" stroke="#5C544D" stroke-width="0.5"/><line x1="50" y1="100" x2="350" y2="100" stroke="#5C544D" stroke-width="0.5"/><line x1="50" y1="150" x2="350" y2="150" stroke="#5C544D" stroke-width="0.5"/><g><rect x="65" y="65" width="22" height="22" fill="#85B7EB" opacity="0.5" stroke="#1A3D63" stroke-width="0.5"/><rect x="95" y="65" width="22" height="22" fill="#85B7EB" opacity="0.5" stroke="#1A3D63" stroke-width="0.5"/><rect x="125" y="65" width="22" height="22" fill="#85B7EB" opacity="0.5" stroke="#1A3D63" stroke-width="0.5"/><rect x="155" y="65" width="22" height="22" fill="#85B7EB" opacity="0.5" stroke="#1A3D63" stroke-width="0.5"/><rect x="185" y="65" width="22" height="22" fill="#85B7EB" opacity="0.5" stroke="#1A3D63" stroke-width="0.5"/><rect x="215" y="65" width="22" height="22" fill="#85B7EB" opacity="0.5" stroke="#1A3D63" stroke-width="0.5"/><rect x="245" y="65" width="22" height="22" fill="#D5CDC0" opacity="0.4" stroke="#5C544D" stroke-width="0.5"/><rect x="275" y="65" width="22" height="22" fill="#85B7EB" opacity="0.5" stroke="#1A3D63" stroke-width="0.5"/><rect x="305" y="65" width="22" height="22" fill="#85B7EB" opacity="0.5" stroke="#1A3D63" stroke-width="0.5"/></g><g><rect x="65" y="115" width="22" height="22" fill="#85B7EB" opacity="0.5" stroke="#1A3D63" stroke-width="0.5"/><rect x="95" y="115" width="40" height="22" fill="#D5CDC0" opacity="0.4" stroke="#5C544D" stroke-width="0.5"/><rect x="145" y="115" width="60" height="22" fill="#FAC775" opacity="0.4" stroke="#854F0B" stroke-width="0.5"/><rect x="215" y="115" width="40" height="22" fill="#D5CDC0" opacity="0.4" stroke="#5C544D" stroke-width="0.5"/><rect x="265" y="115" width="22" height="22" fill="#85B7EB" opacity="0.5" stroke="#1A3D63" stroke-width="0.5"/><rect x="295" y="115" width="40" height="22" fill="#A8C99B" opacity="0.5" stroke="#4A7C3F" stroke-width="0.5"/></g><rect x="100" y="165" width="120" height="40" fill="#D5CDC0" opacity="0.3" stroke="#5C544D" stroke-width="0.5"/><rect x="230" y="165" width="100" height="40" fill="#A8C99B" opacity="0.4" stroke="#4A7C3F" stroke-width="0.5"/><g transform="translate(70, 18) skewX(-15)"><rect x="0" y="0" width="160" height="22" rx="2" fill="#1A3D63" opacity="0.7"/><line x1="40" y1="0" x2="40" y2="22" stroke="#5A8FBC" stroke-width="0.5"/><line x1="80" y1="0" x2="80" y2="22" stroke="#5A8FBC" stroke-width="0.5"/><line x1="120" y1="0" x2="120" y2="22" stroke="#5A8FBC" stroke-width="0.5"/></g><circle cx="40" cy="40" r="24" fill="#F2A057" opacity="0.7" class="pulse-soft"/><circle cx="40" cy="40" r="17" fill="#FCDE5A"/><text x="200" y="245" text-anchor="middle" font-size="13" font-family="\'IBM Plex Serif\', serif" fill="#5C544D">บ้านหรู / ภัตตาคาร</text>',
+  20: '<rect x="20" y="40" width="360" height="180" fill="none" stroke="#5C544D" stroke-width="0.5"/><line x1="20" y1="80" x2="380" y2="80" stroke="#5C544D" stroke-width="0.5"/><line x1="20" y1="120" x2="380" y2="120" stroke="#5C544D" stroke-width="0.5"/><line x1="20" y1="160" x2="380" y2="160" stroke="#5C544D" stroke-width="0.5"/><g><rect x="32" y="50" width="18" height="18" fill="#85B7EB" opacity="0.5" stroke="#1A3D63" stroke-width="0.5"/><rect x="58" y="50" width="18" height="18" fill="#85B7EB" opacity="0.5" stroke="#1A3D63" stroke-width="0.5"/><rect x="84" y="50" width="18" height="18" fill="#85B7EB" opacity="0.5" stroke="#1A3D63" stroke-width="0.5"/><rect x="110" y="50" width="18" height="18" fill="#85B7EB" opacity="0.5" stroke="#1A3D63" stroke-width="0.5"/><rect x="136" y="50" width="18" height="18" fill="#85B7EB" opacity="0.5" stroke="#1A3D63" stroke-width="0.5"/><rect x="162" y="50" width="18" height="18" fill="#85B7EB" opacity="0.5" stroke="#1A3D63" stroke-width="0.5"/><rect x="188" y="50" width="18" height="18" fill="#D5CDC0" opacity="0.4" stroke="#5C544D" stroke-width="0.5"/><rect x="214" y="50" width="18" height="18" fill="#85B7EB" opacity="0.5" stroke="#1A3D63" stroke-width="0.5"/><rect x="240" y="50" width="18" height="18" fill="#85B7EB" opacity="0.5" stroke="#1A3D63" stroke-width="0.5"/><rect x="266" y="50" width="18" height="18" fill="#85B7EB" opacity="0.5" stroke="#1A3D63" stroke-width="0.5"/><rect x="292" y="50" width="18" height="18" fill="#85B7EB" opacity="0.5" stroke="#1A3D63" stroke-width="0.5"/><rect x="318" y="50" width="18" height="18" fill="#85B7EB" opacity="0.5" stroke="#1A3D63" stroke-width="0.5"/><rect x="344" y="50" width="18" height="18" fill="#D5CDC0" opacity="0.4" stroke="#5C544D" stroke-width="0.5"/></g><g><rect x="32" y="90" width="40" height="20" fill="#FAC775" opacity="0.5" stroke="#854F0B" stroke-width="0.5"/><rect x="80" y="90" width="40" height="20" fill="#FAC775" opacity="0.5" stroke="#854F0B" stroke-width="0.5"/><rect x="128" y="90" width="60" height="20" fill="#A8C99B" opacity="0.5" stroke="#4A7C3F" stroke-width="0.5"/><rect x="196" y="90" width="40" height="20" fill="#D5CDC0" opacity="0.4" stroke="#5C544D" stroke-width="0.5"/><rect x="244" y="90" width="40" height="20" fill="#A8C99B" opacity="0.5" stroke="#4A7C3F" stroke-width="0.5"/><rect x="292" y="90" width="60" height="20" fill="#D5CDC0" opacity="0.4" stroke="#5C544D" stroke-width="0.5"/></g><g><rect x="32" y="130" width="60" height="22" fill="#A8C99B" opacity="0.4" stroke="#4A7C3F" stroke-width="0.5"/><rect x="100" y="130" width="80" height="22" fill="#FAC775" opacity="0.4" stroke="#854F0B" stroke-width="0.5"/><rect x="188" y="130" width="80" height="22" fill="#D5CDC0" opacity="0.3" stroke="#5C544D" stroke-width="0.5"/><rect x="276" y="130" width="60" height="22" fill="#A8C99B" opacity="0.4" stroke="#4A7C3F" stroke-width="0.5"/><rect x="344" y="130" width="22" height="22" fill="#85B7EB" opacity="0.5" stroke="#1A3D63" stroke-width="0.5"/></g><rect x="60" y="170" width="100" height="40" fill="#D5CDC0" opacity="0.3" stroke="#5C544D" stroke-width="0.5"/><rect x="170" y="170" width="80" height="40" fill="#A8C99B" opacity="0.4" stroke="#4A7C3F" stroke-width="0.5"/><rect x="260" y="170" width="80" height="40" fill="#FAC775" opacity="0.4" stroke="#854F0B" stroke-width="0.5"/><g transform="translate(40, 12) skewX(-15)"><rect x="0" y="0" width="220" height="22" rx="2" fill="#1A3D63" opacity="0.7"/><line x1="40" y1="0" x2="40" y2="22" stroke="#5A8FBC" stroke-width="0.5"/><line x1="80" y1="0" x2="80" y2="22" stroke="#5A8FBC" stroke-width="0.5"/><line x1="120" y1="0" x2="120" y2="22" stroke="#5A8FBC" stroke-width="0.5"/><line x1="160" y1="0" x2="160" y2="22" stroke="#5A8FBC" stroke-width="0.5"/><line x1="200" y1="0" x2="200" y2="22" stroke="#5A8FBC" stroke-width="0.5"/></g><circle cx="30" cy="30" r="26" fill="#F2A057" opacity="0.7" class="pulse-soft"/><circle cx="30" cy="30" r="18" fill="#FCDE5A"/><text x="200" y="245" text-anchor="middle" font-size="13" font-family="\'IBM Plex Serif\', serif" fill="#5C544D">โรงงาน · โรงแรม</text>'
 };
 
 function setSize(size) {
@@ -1812,7 +1798,7 @@ function setSize(size) {
 
   document.getElementById('sizeBars').innerHTML = d.bars.map(b => {
     const pct = (b.val / b.max) * 100;
-    return '<div class="load-bar-row"><span style="color:var(--ink-soft)">' + b.lbl + '</span><div class="load-bar-track"><div class="load-bar-fill" style="width:' + pct + '%;background:' + b.color + ';"></div></div><span class="load-bar-val">' + b.val.toLocaleString() + ' W</span></div>';
+    return '<div class="load-bar-row"><span style="color:var(--ink-soft)">' + b.lbl + '</span><div class="load-bar-track"><div class="load-bar-fill" style="width:' + pct + '%;background:' + b.color + ';"></div></div><span class="load-bar-val">' + b.val.toLocaleString() + 'W</span></div>';
   }).join('');
 
   document.getElementById('sizeTargets').innerHTML = d.targets.map(t => '<span class="target-pill">' + t + '</span>').join('');
@@ -1827,7 +1813,77 @@ function setSize(size) {
 document.querySelectorAll('.size-btn').forEach(b => b.addEventListener('click', () => setSize(+b.dataset.size)));
 setSize(5);
 
-// Scroll fade-in
+// === COMPARE TABLE ===
+const compareData = {
+  5: {
+    place: 'บ้านเล็ก คอนโด',
+    area: '80-150 ตร.ม.',
+    ac: '1-2 ตัว · 12k BTU',
+    kitchen: 'ตู้เย็น หม้อหุงข้าว',
+    water: { v: 'ใช้แทนแอร์ได้', warn: true },
+    ev: { v: 'ไม่แนะนำ', warn: true },
+    pump: '1/2 HP',
+    peak: '~ 4 kW',
+    panel: '5-7 kWp'
+  },
+  10: {
+    place: 'บ้านกลาง SME เล็ก',
+    area: '150-300 ตร.ม.',
+    ac: '3-4 ตัว · 12-18k',
+    kitchen: '+ เตาแม่เหล็ก',
+    water: { v: '1 จุด' },
+    ev: { v: '7 kW (กลางคืน)' },
+    pump: '1 HP',
+    peak: '~ 8 kW',
+    panel: '10-13 kWp'
+  },
+  15: {
+    place: 'บ้านหรู ภัตตาคาร',
+    area: '300-500 ตร.ม.',
+    ac: '5-6 ตัว · 18-24k',
+    kitchen: 'ครัวเต็มรูปแบบ',
+    water: { v: '2-3 จุด' },
+    ev: { v: '7-11 kW' },
+    pump: '2 HP',
+    peak: '~ 12 kW',
+    panel: '15-20 kWp'
+  },
+  20: {
+    place: 'โรงงาน โรงแรม',
+    area: '500+ ตร.ม.',
+    ac: '8-10 ตัว · ขนาดต่างๆ',
+    kitchen: 'ครัวเชิงพาณิชย์',
+    water: { v: 'หลายจุด' },
+    ev: { v: '11+ kW' },
+    pump: '3-5 HP',
+    peak: '~ 16 kW',
+    panel: '20-26 kWp'
+  }
+};
+
+function setCompare(size) {
+  document.querySelectorAll('.compare-mobile-tab').forEach(t => t.classList.toggle('active', +t.dataset.cmp === size));
+  const d = compareData[size];
+  const rows = [
+    { lbl: 'สถานที่', val: d.place },
+    { lbl: 'พื้นที่', val: d.area },
+    { lbl: 'แอร์', val: d.ac },
+    { lbl: 'ครัว', val: d.kitchen },
+    { lbl: 'น้ำอุ่น', val: d.water.v, warn: d.water.warn },
+    { lbl: 'EV Charger', val: d.ev.v, warn: d.ev.warn },
+    { lbl: 'ปั๊มน้ำ', val: d.pump },
+    { lbl: 'โหลด peak', val: d.peak },
+    { lbl: 'แผงโซล่า', val: d.panel }
+  ];
+  document.getElementById('compareContent').innerHTML = rows.map(r =>
+    '<div class="compare-row"><div class="compare-row-label">' + r.lbl + '</div><div class="compare-row-value' + (r.warn ? ' warn' : '') + '">' + r.val + '</div></div>'
+  ).join('');
+}
+
+document.querySelectorAll('.compare-mobile-tab').forEach(t => t.addEventListener('click', () => setCompare(+t.dataset.cmp)));
+setCompare(5);
+
+// Auto-fade sections on scroll
 const observer = new IntersectionObserver((entries) => {
   entries.forEach(entry => {
     if (entry.isIntersecting) {
@@ -1835,11 +1891,11 @@ const observer = new IntersectionObserver((entries) => {
       entry.target.style.transform = 'translateY(0)';
     }
   });
-}, { threshold: 0.1 });
+}, { threshold: 0.05 });
 document.querySelectorAll('section').forEach(s => {
   s.style.opacity = '0';
-  s.style.transform = 'translateY(20px)';
-  s.style.transition = 'opacity 0.8s ease, transform 0.8s ease';
+  s.style.transform = 'translateY(16px)';
+  s.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
   observer.observe(s);
 });
 </script>
